@@ -91,7 +91,7 @@ async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); await 
 </script>
 <script>
 (function(){
-  var VERSION="2026-12-26-v1";
+  var VERSION="2026-12-26-v2";
   if(localStorage.getItem("whatsNewSeen")===VERSION) return;
   var m=document.createElement("div"); m.className="modal-bg";
   m.innerHTML='<div class="modal"><h2>✨ وش الجديد في الموقع؟</h2><ul>'
@@ -100,6 +100,7 @@ async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); await 
   +'<li>انضافت مادة علوم الأرض والفضاء.</li>'
   +'<li>تقدر تثبّت الموقع على جهازك من زر التثبيت في الرئيسية.</li>'
   +'<li>الموقع صار متناسق مع الجوال والآيباد واللابتوب والتلفزيون.</li>'
+  +'<li>من الكمبيوتر: اختر الإجابة بـ1-4 أو A-D، وEnter للي بعده.</li>'
   +'</ul><button id="whatsNewOk">تمام، فهمت ✓</button></div>';
   document.body.appendChild(m);
   document.getElementById("whatsNewOk").onclick=function(){ localStorage.setItem("whatsNewSeen",VERSION); m.remove(); };
