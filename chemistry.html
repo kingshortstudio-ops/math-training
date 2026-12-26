@@ -41,7 +41,7 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:14px}
 .bar{height:9px;background:#0a1120;border-radius:99px;overflow:hidden;margin:10px 0 14px}
 .bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
 .qimg{width:100%;border-radius:14px;background:#fff;display:block;cursor:zoom-in}
-.extra{width:min(420px,100%);margin:0 auto 12px;display:block;border-radius:14px;background:#fff}
+.extra{width:auto;max-width:100%;max-height:300px;margin:0 auto 12px;display:block;border-radius:18px;background:#fff;cursor:zoom-in;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .answers button{padding:20px;font-size:26px;font-weight:800;background:var(--card2);color:var(--text);border:2px solid var(--border)}
 .answers button.correct{background:#14532d;border-color:var(--green);color:#bbf7d0}
@@ -186,7 +186,7 @@ function renderHome(){
       <button class="btn" onclick="startSession(${ch.id})">${best?"تدرّب مرة ثانية":"ابدأ التدريب"}</button>
     </div>`;
   });
-  h += `<footer>بالتوفيق يا بطل 💪<br>
+  h += `<footer>بالتوفيق يا بطل 💪<br>© تطوير: إسماعيل عواجي · مجدي الزهراوي<br>
     <button class="smallbtn" style="margin-top:10px" onclick="confirmReset()">تصفير تقدمي على هذا الجهاز</button>
     <div id="resetConfirm"></div></footer>`;
   app.innerHTML=h;
@@ -239,7 +239,7 @@ function renderQuestion(){
     <button class="smallbtn" onclick="restartSession()">إعادة من البداية</button></div>`;
   h+=`<div>سؤال ${s.idx+1} من ${s.questions.length}${mode==="mastery"&&!s.mistakesRound?` · <span class="streak">صح ×${s.streak}</span>`:""}</div>`;
   h+=`<div class="bar"><i style="width:${s.idx/s.questions.length*100}%"></i></div>`;
-  if(q.extraImage) h+=`<img class="extra" src="${IMAGES[q.extraImage]}" alt="الرسم البياني">`;
+  if(q.extraImage) h+=`<img class="extra" src="${IMAGES[q.extraImage]}" alt="الرسم البياني" onclick="openZoom(this.src)">`;
   const chObj=DATA.chapters.find(c=>c.id===s.chId);
   if(chObj && chObj.videoUrl) h+=`<a class="videobtn" href="${chObj.videoUrl}" target="_blank" rel="noopener">${chObj.videoLabel}</a>`;
   if(q.image) h+=`<img class="qimg" src="${IMAGES[q.image]}" alt="سؤال ${q.number}" onclick="openZoom(this.src)">`;
