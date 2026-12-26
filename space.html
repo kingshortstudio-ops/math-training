@@ -204,8 +204,7 @@ function renderHome(){
   app.innerHTML=h;
   window.scrollTo(0,0);
 }
-function setMode(m){ mode=m; new MutationObserver(()=>{ const fb=document.getElementById("fb"); if(fb && fb.innerHTML) fb.scrollIntoView({behavior:"smooth",block:"center"}); }).observe(document.getElementById("app"),{childList:true,subtree:true});
-renderHome(); }
+function setMode(m){ mode=m; renderHome(); }
 function setOrder(o){ order=o; renderHome(); }
 function confirmReset(){
   document.getElementById("resetConfirm").innerHTML =
@@ -287,6 +286,7 @@ function renderQuestion(){
   app.innerHTML=h;
   window.scrollTo(0,0);
 }
+function scrollToFb(){ const fb=document.getElementById("fb"); if(fb) setTimeout(()=>fb.scrollIntoView({behavior:"smooth",block:"end"}),50); }
 function answer(L){
   const s=session, q=s.questions[s.idx];
   const fb=document.getElementById("fb");
@@ -295,7 +295,7 @@ function answer(L){
     s.pending=L;
     ["A","B","C","D"].forEach(x=>document.getElementById("ans-"+x).classList.toggle("selected",x===L));
     fb.innerHTML=`<p class="sub" style="margin-top:14px">تقدر تغيّر اختيارك قبل ما تضغط التالي</p><button class="btn" style="margin-top:8px" onclick="next()">${isLast?"إنهاء وعرض النتيجة":"التالي"}</button>`;
-    return;
+    scrollToFb(); return;
   }
   const correct = L===q.answer;
   s.answers.push({q, chosen:L, correct});
@@ -315,10 +315,11 @@ function answer(L){
         <button class="btn warn" style="margin-top:12px" onclick="restartSession()">إعادة الباب من جديد</button>
         <button class="btn ghost" style="margin-top:10px" onclick="renderHome()">خروج</button>`;
     }
-    return;
+    scrollToFb(); return;
   }
   fb.innerHTML=`<div class="feedback ${correct?"ok":"bad"}">${correct?"أحسنت ✓ إجابة صحيحة":"خطأ ✗ الإجابة الصحيحة "+q.answer}${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>
     <button class="btn" style="margin-top:12px" onclick="next()">${isLast?"عرض النتيجة":"التالي"}</button>`;
+  scrollToFb();
 }
 function next(){
   const s=session;
