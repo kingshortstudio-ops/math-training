@@ -204,7 +204,8 @@ function renderHome(){
   app.innerHTML=h;
   window.scrollTo(0,0);
 }
-function setMode(m){ mode=m; renderHome(); }
+function setMode(m){ mode=m; new MutationObserver(()=>{ const fb=document.getElementById("fb"); if(fb && fb.innerHTML) fb.scrollIntoView({behavior:"smooth",block:"center"}); }).observe(document.getElementById("app"),{childList:true,subtree:true});
+renderHome(); }
 function setOrder(o){ order=o; renderHome(); }
 function confirmReset(){
   document.getElementById("resetConfirm").innerHTML =
