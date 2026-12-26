@@ -102,6 +102,11 @@ details.plan{box-shadow:0 10px 28px rgba(0,0,0,.3)}
 .vid{width:100%;border-radius:18px;margin-bottom:12px;background:#000;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .yt{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;margin-bottom:12px;background:#000;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .notice{background:linear-gradient(150deg,rgba(245,158,11,.18),rgba(239,68,68,.12));border:1px solid rgba(245,158,11,.45);border-radius:18px;padding:14px 16px;margin:14px 0;line-height:1.8;font-size:15px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
+.modal{background:linear-gradient(160deg,#1c2a47,#121d33);border:1px solid rgba(245,158,11,.55);border-radius:24px;padding:26px 22px;max-width:440px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:pop .25s ease}
+.modal .big{font-size:44px}
+.modal p{line-height:1.9;font-size:17px;margin:12px 0 20px}
+.modal button{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:0;border-radius:999px;padding:13px 44px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 10px 24px rgba(34,197,94,.4)}
 </style>
 </head>
 <body>
@@ -152,6 +157,7 @@ function renderHome(){
   const app=document.getElementById("app");
   let h = "";
   h += `<p><a href="index.html" style="color:var(--blue);text-decoration:none;font-weight:700">‹ كل المواد</a></p><h1>${DATA.emoji} تدريب ${DATA.subject}</h1><p class="sub">${DATA.subtitle}</p>${DATA.notice?`<div class="notice">${DATA.notice}</div>`:""}`;
+  if(DATA.notice && !localStorage.getItem(STORAGE_KEY+"NoticeAck")){ const m=document.createElement("div"); m.className="modal-bg"; m.innerHTML=`<div class="modal"><div class="big">📘</div><p>${DATA.notice}</p><button id="noticeOk">موافق ✓</button></div>`; document.body.appendChild(m); document.getElementById("noticeOk").onclick=()=>{ localStorage.setItem(STORAGE_KEY+"NoticeAck","1"); m.remove(); }; }
   h += `<div class="seg">
     <button class="${mode==="training"?"on":""}" onclick="setMode('training')">تدريب</button>
     <button class="${mode==="exam"?"on":""}" onclick="setMode('exam')">اختبار</button>
