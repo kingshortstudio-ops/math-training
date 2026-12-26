@@ -614,10 +614,6 @@ function renderHome(){
   session=null;
   const app=document.getElementById("app");
   let h = "";
-  h += `<div class="card newcard"><h2>جديد هنا؟</h2>
-    <p>إذا النتائج والأخطاء الظاهرة مو نتائجك، اضغط الزر عشان تبدأ بتقدم فاضي خاص فيك على جهازك.</p>
-    <button class="btn warn" onclick="confirmReset()">مستخدم جديد؟ ابدأ من الصفر</button>
-    <div id="resetConfirm"></div></div>`;
   h += `<h1>موقع تدريب الرياضيات</h1><p class="sub">بنك ثالث ثانوي — 93 سؤالًا على أربعة أبواب. تقدمك ينحفظ على جهازك.</p>`;
   h += `<div class="seg">
     <button class="${mode==="training"?"on":""}" onclick="setMode('training')">تدريب</button>
@@ -654,7 +650,9 @@ function renderHome(){
       <button class="btn" onclick="startSession(${ch.id})">${best?"تدرّب مرة ثانية":"ابدأ التدريب"}</button>
     </div>`;
   });
-  h += `<footer>الإجابات مؤشرة من بنك الرياضيات الشامل — بالتوفيق يا بطل 💪</footer>`;
+  h += `<footer>الإجابات مؤشرة من بنك الرياضيات الشامل — بالتوفيق يا بطل 💪<br>
+    <button class="smallbtn" style="margin-top:10px" onclick="confirmReset()">تصفير تقدمي على هذا الجهاز</button>
+    <div id="resetConfirm"></div></footer>`;
   app.innerHTML=h;
   window.scrollTo(0,0);
 }
