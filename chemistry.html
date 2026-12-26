@@ -119,8 +119,30 @@ img,video,iframe{max-width:100%}
 @media (max-width:480px){.wrap{padding:12px 10px 40px}h1{font-size:23px}.answers button{padding:16px;font-size:22px}}
 .modal{overflow:hidden}.modal .seg button{flex:1;width:auto;padding:12px 4px;font-size:15px;border-radius:12px;background:transparent;box-shadow:none}.modal .seg button.on{background:#eef2fb;color:#12203f}
 #fb:not(:empty){position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(13,21,38,.96);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.45)}#fb:not(:empty)>*{max-width:760px;margin-inline:auto}
+
+html[data-theme="light"]{--bg:#f4f7fd;--card:#ffffff;--card2:#e8eef9;--text:#12203f;--muted:#5a6b8c;--border:#d3deef}
+html[data-theme="light"] body{background:var(--bg)}
+html[data-theme="light"] .seg button.on{background:#12203f;color:#fff}
+html[data-theme="light"] .mistakes{background:#fde8e8;color:#8a1f1f}
+html[data-theme="light"] .feedback.ok{background:#dcf5e6;color:#0d5c31}
+html[data-theme="light"] .feedback.bad{background:#fde8e8;color:#8a1f1f}
+html[data-theme="light"] .answers button.correct{background:#c9f2da;color:#0d5c31}
+html[data-theme="light"] .answers button.wrong{background:#fbdcdc;color:#8a1f1f}
+html[data-theme="light"] .bar{background:#dde6f4}
+html[data-theme="light"] .newcard{background:#fff4d6;border-color:#e3c878}
+html[data-theme="light"] .newcard h2{color:#8a6414}
+html[data-theme="light"] .newcard p{color:#6b5210}
+html[data-theme="light"] .videobtn{background:#fff4d6;color:#8a6414;border-color:#e3c878}
+html[data-theme="light"] #fb:not(:empty){background:rgba(255,255,255,.96)}
+html[data-theme="light"] .modal{background:#fff;color:#12203f}
+html[data-theme="light"] .modal .seg button.on{background:#12203f;color:#fff}
+#themeBtn{position:fixed;top:12px;left:12px;z-index:60;padding:10px 14px;border-radius:99px;background:var(--card2,#1b2a4a);color:var(--text,#eef2fb);border:1px solid var(--border,#26365c);font-family:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet"></head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet"><script>(function(){var t=localStorage.getItem("siteTheme");if(t)document.documentElement.dataset.theme=t;
+document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="themeBtn";
+function label(){b.textContent=document.documentElement.dataset.theme==="light"?"🌙 داكن":"☀️ فاتح";}
+label();b.onclick=function(){var n=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=n;localStorage.setItem("siteTheme",n);label();};
+document.body.appendChild(b);});})();</script></head>
 <body>
 <div class="wrap" id="app"></div>
 <div class="zoom hidden" id="zoom" onclick="if(event.target===this)closeZoom()"><button class="smallbtn close" onclick="closeZoom()">إغلاق ✕</button><img id="zoomImg" alt="السؤال مكبرًا"></div>
