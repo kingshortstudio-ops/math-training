@@ -128,7 +128,6 @@ const IMAGES = {"ch1-q01.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 const KEY = "mathTrainingV1";
 let store = load();
 let mode = "training"; let order = "seq";
-try{ const _p=JSON.parse(localStorage.getItem(KEY+"StartPref")||"null"); if(_p){ mode=_p.mode||mode; order=_p.order||order; } }catch(e){}
 let session = null;
 
 function load(){
@@ -170,7 +169,6 @@ function renderHome(){
   let h = "";
   h += `<p><a href="index.html" style="color:var(--blue);text-decoration:none;font-weight:700">‹ كل المواد</a></p><h1>${DATA.emoji} تدريب ${DATA.subject}</h1><p class="sub">${DATA.subtitle}</p>${DATA.notice?`<div class="notice">${DATA.notice}</div>`:""}`;
   if(DATA.notice && !localStorage.getItem(KEY+"NoticeAck") && !document.querySelector(".modal-bg")){ const m=document.createElement("div"); m.className="modal-bg"; m.innerHTML=`<div class="modal"><div class="big">📘</div><p>${DATA.notice}</p><button id="noticeOk">موافق ✓</button></div>`; document.body.appendChild(m); document.getElementById("noticeOk").onclick=()=>{ localStorage.setItem(KEY+"NoticeAck","1"); m.remove(); }; }
-  const hasPref=!!localStorage.getItem(KEY+"StartPref");
   if(hasPref) h += `<p class="sub">طريقة بدئك المحفوظة: <b>${mode==="exam"?"اختبار":mode==="mastery"?"وضع الإتقان":"تدريب"}${mode==="mastery"?"":order==="random"?" · عشوائيًا":" · بالترتيب"}</b> <button class="smallbtn" onclick="changeStartPref()">تغيير</button></p>`;
   h += `<div class="big mixed" onclick="startSession(0)"><h2>${mode==="exam"?"اختبار مختلط":mode==="mastery"?"إتقان مختلط":"تدريب مختلط"}</h2><p>كل ${DATA.unitWord==="الباب"?"الأبواب":"الوحدات"} معًا · ${qCount(allQuestions().length)}</p></div>`;
   const mc = mistakeCount();
@@ -217,7 +215,6 @@ function confirmReset(){
 function doReset(){ store=fresh(); save(); renderHome(); }
 
 function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-function changeStartPref(){ localStorage.removeItem(KEY+"StartPref"); renderHome(); }
 function chooseStart(chId){
   const m=document.createElement("div"); m.className="modal-bg"; m.id="startModal";
   m.innerHTML=`<div class="modal"><h2 style="margin:0 0 14px">كيف تبغى تبدأ؟</h2>
@@ -234,10 +231,10 @@ function chooseStart(chId){
   m.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;paint();});
   m.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{order=b.dataset.o;paint();});
   paint();
-  m.querySelector("#startGo").onclick=()=>{ localStorage.setItem(KEY+"StartPref",JSON.stringify({mode,order})); m.remove(); startSession(chId,true); };
+  m.querySelector("#startGo").onclick=()=>{ m.remove(); startSession(chId,true); };
 }
 function startSession(chId,force){
-  if(!force && !localStorage.getItem(KEY+"StartPref")){ chooseStart(chId); return; }
+  if(!force){ chooseStart(chId); return; }
   let qs=chapterQuestions(chId);
   if(mode!=="mastery" && order==="random") qs=shuffle([...qs]);
   session={chId, title: chId===0?"تدريب مختلط":DATA.chapters.find(c=>c.id===chId).title,
