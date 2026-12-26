@@ -118,6 +118,7 @@ img,video,iframe{max-width:100%}
 @media (min-width:1600px){.wrap{max-width:1320px}body{font-size:21px}h1{font-size:40px}.btn{font-size:21px;padding:19px}.answers button{font-size:30px}.qtext{font-size:26px}}
 @media (max-width:480px){.wrap{padding:12px 10px 40px}h1{font-size:23px}.answers button{padding:16px;font-size:22px}}
 .modal{overflow:hidden}.modal .seg button{flex:1;width:auto;padding:12px 4px;font-size:15px;border-radius:12px;background:transparent;box-shadow:none}.modal .seg button.on{background:#eef2fb;color:#12203f}
+#fb:not(:empty){position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(13,21,38,.96);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.45)}#fb:not(:empty)>*{max-width:760px;margin-inline:auto}
 </style>
 </head>
 <body>
@@ -286,7 +287,6 @@ function renderQuestion(){
   app.innerHTML=h;
   window.scrollTo(0,0);
 }
-function scrollToFb(){ const fb=document.getElementById("fb"); if(fb) setTimeout(()=>fb.scrollIntoView({behavior:"smooth",block:"end"}),50); }
 function answer(L){
   const s=session, q=s.questions[s.idx];
   const fb=document.getElementById("fb");
@@ -295,7 +295,7 @@ function answer(L){
     s.pending=L;
     ["A","B","C","D"].forEach(x=>document.getElementById("ans-"+x).classList.toggle("selected",x===L));
     fb.innerHTML=`<p class="sub" style="margin-top:14px">تقدر تغيّر اختيارك قبل ما تضغط التالي</p><button class="btn" style="margin-top:8px" onclick="next()">${isLast?"إنهاء وعرض النتيجة":"التالي"}</button>`;
-    scrollToFb(); return;
+    return;
   }
   const correct = L===q.answer;
   s.answers.push({q, chosen:L, correct});
@@ -315,11 +315,10 @@ function answer(L){
         <button class="btn warn" style="margin-top:12px" onclick="restartSession()">إعادة الباب من جديد</button>
         <button class="btn ghost" style="margin-top:10px" onclick="renderHome()">خروج</button>`;
     }
-    scrollToFb(); return;
+    return;
   }
   fb.innerHTML=`<div class="feedback ${correct?"ok":"bad"}">${correct?"أحسنت ✓ إجابة صحيحة":"خطأ ✗ الإجابة الصحيحة "+q.answer}${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>
     <button class="btn" style="margin-top:12px" onclick="next()">${isLast?"عرض النتيجة":"التالي"}</button>`;
-  scrollToFb();
 }
 function next(){
   const s=session;
