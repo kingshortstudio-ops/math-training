@@ -68,7 +68,36 @@ button{font-family:inherit;cursor:pointer;border:0;border-radius:14px}
 .answers.text button{font-size:17px;text-align:left;direction:ltr;padding:15px 18px;line-height:1.5}
 .answers.text button b{color:var(--blue)}
 .videobtn{display:block;text-align:center;text-decoration:none;padding:13px;font-size:16px;font-weight:700;background:#3a2c10;color:#ffd27a;border:1px solid #7a5c17;border-radius:14px;margin-bottom:12px}
+.flash{background:linear-gradient(135deg,#e8590c,#c2255c);color:#fff;border-radius:20px;padding:22px;margin-bottom:14px;cursor:pointer}
+.flash h2{margin:0 0 4px}.flash p{margin:0;opacity:.92}
+.fcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 20px;text-align:center;margin-bottom:14px;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.fcard .fname{font-size:24px;font-weight:800}
+.fcard .fchap{color:var(--muted)}
+.fcard .fformula{font-size:30px;font-weight:800;direction:ltr;color:#ffd27a}
+.fcard .funit{color:var(--muted);direction:ltr}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 footer{color:var(--muted);text-align:center;font-size:14px;margin-top:22px;line-height:1.8}
+
+/* visual refresh */
+body{background:radial-gradient(900px 500px at 85% -10%,#1d3a6e 0,transparent 60%),radial-gradient(700px 420px at 0% 0%,#3b1d5e 0,transparent 55%),var(--bg)}
+h1{font-size:34px;letter-spacing:-.5px}
+.card,.big{border-radius:22px;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .15s}
+.card{border-top:5px solid var(--blue)}
+.big{border:0}
+.big.mixed{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.big.mistakes{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.modes{gap:8px}
+.modes button{border-radius:16px;padding:14px 6px;font-size:17px}
+.modes button.active{background:linear-gradient(135deg,#4f9cf9,#7c3aed);border-color:transparent}
+.btn{border-radius:16px;background:linear-gradient(135deg,#2f9e44,#12b886);font-size:18px;padding:16px}
+.answers button{border-radius:18px;font-size:26px;padding:22px 0;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.answers.text button{font-size:18px}
+.progress{height:14px;border-radius:99px}
+.progress div{background:linear-gradient(90deg,#4f9cf9,#12b886);border-radius:99px}
+.qimg{border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.videobtn{border-radius:16px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border:0}
+.flash{box-shadow:0 10px 28px rgba(0,0,0,.35)}
+details.plan{box-shadow:0 10px 28px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -135,6 +164,8 @@ function renderHome(){
   if(mc>0){
     h += `<div class="big mistakes" onclick="startMistakes()"><h2>مراجعة أخطائي</h2><p>${mc} أسئلة أخطأت فيها — أجبها صح وتختفي من القائمة</p></div>`;
   }
+  if(DATA.flashcards){const known=flashKnown();h+=`<div class="flash" onclick="startFlash()"><h2>🃏 حفظ القوانين</h2><p>${DATA.flashcards.length} قانونًا · أتقنت ${known.size} منها · اضغط للبدء</p></div>`;}
+  if(DATA.summaries){h+=`<h2>ملخصات الأبواب</h2>`+DATA.summaries.map(sm=>`<div class="card"><h3>${esc(sm.label)}</h3><h2>${esc(sm.title)}</h2><img class="qimg" src="${IMAGES[sm.image]}" alt="ملخص ${esc(sm.title)}" onclick="openZoom(this.src)"><p>اضغط الصورة للتكبير</p></div>`).join("");}
   h += `<h2>${DATA.unitWord==="الباب"?"الأبواب":"الوحدات والأقسام"}</h2>`;
   DATA.chapters.forEach(ch=>{
     const a=store.attempts[ch.id];
@@ -212,7 +243,7 @@ function renderQuestion(){
   const chObj=DATA.chapters.find(c=>c.id===s.chId);
   if(chObj && chObj.videoUrl) h+=`<a class="videobtn" href="${chObj.videoUrl}" target="_blank" rel="noopener">${chObj.videoLabel}</a>`;
   if(q.image) h+=`<img class="qimg" src="${IMAGES[q.image]}" alt="سؤال ${q.number}" onclick="openZoom(this.src)">`;
-  if(q.text) h+=`<div class="qtext">${esc(q.text)}</div>`;
+  if(q.text) h+=`<div class="qtext" ${q.rtl?'style="direction:rtl;text-align:right"':""}>${esc(q.text)}</div>`;
   h+=`<div class="answers${q.options?" text":""}">${["A","B","C","D"].map((L,i)=>`<button id="ans-${L}" onclick="answer('${L}')">${q.options?`<b>${L}</b> &nbsp;${esc(q.options[i])}`:L}</button>`).join("")}</div>`;
   h+=`<div id="fb"></div>`;
   app.innerHTML=h;
@@ -280,7 +311,7 @@ function finish(){
     h+=`<div class="card"><h2>أسئلة أخطأت فيها (${wrong.length})</h2>`;
     wrong.forEach(a=>{
       h+=`<div class="mistake-item"><p>إجابتك <b class="red">${a.chosen}</b> · الصحيحة <b class="green">${a.q.answer}</b>${a.q.note?`<br><span class="sub">${esc(a.q.note)}</span>`:""}</p>
-          ${a.q.image?`<img src="${IMAGES[a.q.image]}" alt="سؤال">`:`<div class="qtext">${esc(a.q.text)}</div>`}</div>`;
+          ${a.q.image?`<img src="${IMAGES[a.q.image]}" alt="سؤال">`:`<div class="qtext" ${a.q.rtl?'style="direction:rtl;text-align:right"':""}>${esc(a.q.text)}</div>`}</div>`;
     });
     h+=`</div><button class="btn warn" onclick="startMistakes()">تدرّب على أخطائي فقط</button><div style="height:10px"></div>`;
   }
@@ -292,6 +323,41 @@ function finish(){
 }
 function openZoom(src){ document.getElementById("zoomImg").src=src; document.getElementById("zoom").classList.remove("hidden"); }
 function closeZoom(){ document.getElementById("zoom").classList.add("hidden"); }
+let flash={list:[],i:0,revealed:false};
+function flashKnown(){try{return new Set(JSON.parse(localStorage.getItem(KEY+"Flash")||"[]"))}catch(e){return new Set()}}
+function saveFlashKnown(set){localStorage.setItem(KEY+"Flash",JSON.stringify([...set]))}
+function startFlash(onlyUnknown){
+  const known=flashKnown();
+  let list=DATA.flashcards.map((f,i)=>i).filter(i=>!onlyUnknown||!known.has(i));
+  if(!list.length)list=DATA.flashcards.map((f,i)=>i);
+  flash={list:shuffle(list),i:0,revealed:false};
+  renderFlash();
+}
+function renderFlash(){
+  const known=flashKnown();
+  if(flash.i>=flash.list.length){
+    const left=DATA.flashcards.length-known.size;
+    app.innerHTML=`<div class="topbar"><button onclick="renderHome()">✕ خروج</button></div>
+    <div class="fcard"><div class="fname">${left===0?"🎉 أتقنت كل القوانين!":"انتهت الجولة"}</div>
+    <div class="fchap">أتقنت ${known.size} من ${DATA.flashcards.length} قانونًا${left?` · باقي ${left} للمراجعة`:""}</div></div>
+    ${left?`<button class="btn" onclick="startFlash(true)">مراجعة اللي ما أتقنتها فقط</button>`:""}
+    <button class="btn ghost" onclick="startFlash()">جولة جديدة بكل القوانين</button>
+    <button class="btn ghost" onclick="renderHome()">الرجوع للقائمة</button>`;
+    window.scrollTo(0,0);return;
+  }
+  const idx=flash.list[flash.i], f=DATA.flashcards[idx];
+  app.innerHTML=`<div class="topbar"><button onclick="renderHome()">✕ خروج</button><span>بطاقة ${flash.i+1} من ${flash.list.length}</span><span>أتقنت ${known.size}/${DATA.flashcards.length}</span></div>
+  <div class="fcard"><div class="fchap">${esc(f.chapter)}</div><div class="fname">${esc(f.name)}</div>
+  ${flash.revealed?`<div class="fformula">${esc(f.formula)}</div><div class="funit">${esc(f.unit)}</div>`:`<div class="fchap">تذكّر الصيغة في بالك أولًا، ثم اكشفها</div>`}</div>
+  ${flash.revealed?`<div class="fbtns"><button class="btn" onclick="markFlash(true)">✓ أعرفها</button><button class="btn ghost" onclick="markFlash(false)">↺ لسا أراجعها</button></div>`
+                  :`<button class="btn" onclick="flash.revealed=true;renderFlash()">اكشف القانون</button>`}`;
+  window.scrollTo(0,0);
+}
+function markFlash(knownIt){
+  const known=flashKnown(), idx=flash.list[flash.i];
+  if(knownIt)known.add(idx);else known.delete(idx);
+  saveFlashKnown(known);flash.i++;flash.revealed=false;renderFlash();
+}
 renderHome();
 </script>
 </body>

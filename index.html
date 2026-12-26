@@ -15,11 +15,13 @@
 <style>
 :root{--bg:#0d1526;--text:#eef2fb;--muted:#9fb0cf;--border:#26365c}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#1d3a6e 0,transparent 60%),radial-gradient(700px 420px at 0% 0%,#3b1d5e 0,transparent 55%),var(--bg);color:var(--text)}
 .wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
 h1{font-size:28px;margin:14px 0 4px}
 .sub{color:var(--muted);margin:0 0 18px;line-height:1.7}
-.subject{display:block;text-decoration:none;color:#fff;border-radius:20px;padding:22px;margin-bottom:14px;border:1px solid var(--border)}
+.subject{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;border-radius:24px;padding:20px;margin-bottom:14px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.subject .icon{font-size:52px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+.subject .chip{display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;padding:3px 12px;font-size:14px;font-weight:700;margin-top:6px}
 .subject h2{margin:0 0 6px;font-size:26px}
 .subject p{margin:0;opacity:.92;line-height:1.7}
 .math{background:linear-gradient(135deg,#2f6fd6,#1d4e9e)}
@@ -37,7 +39,7 @@ footer{color:var(--muted);text-align:center;font-size:14px;margin-top:22px;line-
 <body>
 <div class="wrap">
 <h1>🎓 موقع التدريب الموحد</h1>
-<p class="sub">ثالث ثانوي — اختر المادة وتدرّب. في كل مادة أوضاع تدريب واختبار وإتقان ومراجعة أخطاء، وتقدمك ينحفظ على جهازك، وكل زائر يبدأ من الصفر.</p>
+<p class="sub">ثالث ثانوي — اختر مادتك وابدأ 🎯</p>
 <details class="plan">
 <summary>🗓️ خطة مذاكرة اختيارية لين الاختبارات</summary>
 <p>إذا حابب تمشي على خطة جاهزة، هذي مقترحة حسب جدول اختبارات الفترة الأولى لثالث ثانوي. كل يوم جلستين أو ثلاث، الجلسة 45 دقيقة وبينها راحة، وابدأ بوضع تدريب ثم جرّب وضع الإتقان.</p>
@@ -64,10 +66,10 @@ footer{color:var(--muted);text-align:center;font-size:14px;margin-top:22px;line-
 <li><b>الأربعاء 6 يناير:</b> اختبار الإنجليزية، وخلاص 🎉</li>
 </ul>
 </details>
-<a class="subject math" href="math.html"><h2>📐 الرياضيات</h2><p>93 سؤالًا على أربعة أبواب: تحليل الدوال، الأسية واللوغاريتمية، المثلثات، القطوع المخروطية</p></a>
-<a class="subject english" href="english.html"><h2>🇬🇧 الإنجليزية</h2><p>106 أسئلة على 6 وحدات، قواعد ومفردات، مع زر فيديو شرح القواعد لكل وحدة</p></a>
-<a class="subject chemistry" href="chemistry.html"><h2>🧪 الكيمياء</h2><p>371 سؤالًا: أربع وحدات وتجميعات إضافية، مع زر فيديو شرح لكل وحدة</p></a>
-<a class="subject physics" href="physics.html"><h2>⚛️ الفيزياء</h2><p>ملخصات الأبواب 1 إلى 9 و22 مسألة حسابية للتدريب</p></a>
+<a class="subject math" href="math.html"><span class="icon">📐</span><span><h2>الرياضيات</h2><span class="chip">93 سؤالًا · 4 أبواب</span></span></a>
+<a class="subject english" href="english.html"><span class="icon">🇬🇧</span><span><h2>الإنجليزية</h2><span class="chip">106 أسئلة · 6 وحدات</span></span></a>
+<a class="subject chemistry" href="chemistry.html"><span class="icon">🧪</span><span><h2>الكيمياء</h2><span class="chip">371 سؤالًا · 5 وحدات</span></span></a>
+<a class="subject physics" href="physics.html"><span class="icon">⚛️</span><span><h2>الفيزياء</h2><span class="chip">ملخصات · قوانين · 22 مسألة</span></span></a>
 <footer>بالتوفيق يا بطل 💪</footer>
 </div>
 </body>
