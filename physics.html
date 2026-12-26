@@ -270,8 +270,8 @@ function answer(L){
     if(correct){
       s.streak++;
       const m=store.mastery[s.chId]; if(m && s.streak>m.bestStreak){ m.bestStreak=s.streak; save(); }
-      fb.innerHTML=`<div class="feedback ok">أحسنت ✓ صح ×${s.streak}${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>
-        <button class="btn" style="margin-top:12px" onclick="next()">${isLast?"إنهاء":"التالي"}</button>`;
+      fb.innerHTML=`<div class="feedback ok">أحسنت ✓ صح ×${s.streak}${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>`;
+      setTimeout(()=>{ if(session===s) next(); }, 900);
     }else{
       fb.innerHTML=`<div class="feedback bad">غلطت في السؤال ${s.idx+1} — الإجابة الصحيحة ${q.answer}. نرجع من البداية عشان تترسخ.${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>
         <button class="btn warn" style="margin-top:12px" onclick="restartSession()">إعادة الباب من جديد</button>
