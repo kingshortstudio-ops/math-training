@@ -220,13 +220,13 @@ function chooseStart(chId){
   m.innerHTML=`<div class="modal"><h2 style="margin:0 0 14px">كيف تبغى تبدأ؟</h2>
   <div class="seg"><button data-m="training">تدريب</button><button data-m="exam">اختبار</button><button data-m="mastery">وضع الإتقان</button></div>
   <div class="seg" id="orderSeg"><button data-o="seq">الأسئلة بالترتيب</button><button data-o="random">الأسئلة عشوائيًا</button></div>
-  <p class="sub" id="masteryHint" style="display:none">الإتقان بالترتيب دائمًا، وأول غلطة ترجعك لبداية الباب.</p>
+  <p class="sub" id="masteryHint" style="display:none">في الإتقان أول غلطة ترجعك لبداية الباب.</p>
   <button class="btn" id="startGo">ابدأ ✓</button>
   <button class="btn ghost" style="margin-top:10px" onclick="document.getElementById('startModal').remove()">إلغاء</button></div>`;
   document.body.appendChild(m);
   const paint=()=>{ m.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
     m.querySelectorAll("[data-o]").forEach(b=>b.classList.toggle("on",b.dataset.o===order));
-    m.querySelector("#orderSeg").style.display=mode==="mastery"?"none":"flex";
+    m.querySelector("#orderSeg").style.display="flex";
     m.querySelector("#masteryHint").style.display=mode==="mastery"?"block":"none"; };
   m.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;paint();});
   m.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{order=b.dataset.o;paint();});
@@ -236,7 +236,7 @@ function chooseStart(chId){
 function startSession(chId,force){
   if(!force){ chooseStart(chId); return; }
   let qs=chapterQuestions(chId);
-  if(mode!=="mastery" && order==="random") qs=shuffle([...qs]);
+  if(order==="random") qs=shuffle([...qs]);
   session={chId, title: chId===0?"تدريب مختلط":DATA.chapters.find(c=>c.id===chId).title,
     questions:qs, idx:0, answers:[], streak:0, mistakesRound:false};
   if(mode==="mastery"){
