@@ -1,0 +1,17 @@
+{
+  "name": "موقع التدريب الموحد — ثالث ثانوي",
+  "short_name": "التدريب الموحد",
+  "description": "تدريب رياضيات وإنجليزية وكيمياء وفيزياء وعلوم الأرض والفضاء لثالث ثانوي",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1526",
+  "theme_color": "#0d1526",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

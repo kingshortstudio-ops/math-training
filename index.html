@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>موقع التدريب الموحد — ثالث ثانوي</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d1526">
 <meta name="description" content="تدريب رياضيات وإنجليزية وكيمياء وفيزياء لثالث ثانوي: تدريب واختبار وإتقان ومراجعة أخطاء، وتقدمك ينحفظ على جهازك.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="موقع التدريب الموحد — ثالث ثانوي">
@@ -56,12 +59,14 @@ footer{color:var(--muted);text-align:center;font-size:14px;margin-top:22px;line-
 .subject.space{background:linear-gradient(135deg,#0ea5e9,#6366f1)}
 .subject .arrow{margin-inline-start:auto;font-size:30px;opacity:.75;font-weight:900}
 body{min-height:100vh;background-attachment:fixed;background-repeat:no-repeat}
+.logo{width:92px;height:92px;border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.45);display:block;margin:6px auto 10px}.installbtn{display:block;width:100%;padding:15px;font-size:18px;font-weight:900;border:0;border-radius:16px;background:linear-gradient(135deg,#2f9e44,#12b886);color:#fff;cursor:pointer;margin:0 0 16px;box-shadow:0 10px 26px rgba(18,184,134,.35)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>🎓 موقع التدريب الموحد</h1>
+<img class="logo" src="logo.png" alt="شعار موقع التدريب الموحد"><h1>🎓 موقع التدريب الموحد</h1>
 <p class="sub">ثالث ثانوي — اختر مادتك وابدأ 🎯</p>
+<button class="installbtn" id="installBtn" style="display:none" onclick="installApp()">📲 ثبّت الموقع على جهازك</button>
 <a class="subject math" href="math.html"><span class="icon">📐</span><span><h2>الرياضيات</h2><span class="chip">93 سؤالًا · 4 أبواب</span></span><span class="arrow">←</span></a>
 <a class="subject english" href="english.html"><span class="icon">🇬🇧</span><span><h2>الإنجليزية</h2><span class="chip">106 أسئلة · 6 وحدات</span></span><span class="arrow">←</span></a>
 <a class="subject chemistry" href="chemistry.html"><span class="icon">🧪</span><span><h2>الكيمياء</h2><span class="chip">279 سؤالًا · 4 وحدات</span></span><span class="arrow">←</span></a>
@@ -69,5 +74,11 @@ body{min-height:100vh;background-attachment:fixed;background-repeat:no-repeat}
 <a class="subject physics" href="physics.html"><span class="icon">⚛️</span><span><h2>الفيزياء</h2><span class="chip">ملخصات · قوانين · تعاريف · مسائل / 103 أسئلة</span></span><span class="arrow">←</span></a>
 <footer>بالتوفيق يا بطل 💪<br><br>© حقوق التطوير محفوظة<br><b>إسماعيل عواجي · مجدي الزهراوي</b><br>مطوّرا المنصة</footer>
 </div>
+<script>
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; const b=document.getElementById('installBtn'); if(b) b.style.display='block'; });
+async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; document.getElementById('installBtn').style.display='none'; } }
+</script>
 </body>
 </html>
