@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#0d1526;--card:#16213a;--card2:#1b2a4a;--text:#eef2fb;--muted:#9fb0cf;--blue:#4f9cf9;--blue2:#2f7de1;--green:#2fbf71;--red:#e5534b;--amber:#f5a623;--border:#26365c}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+body{margin:0;font-family:"Tajawal",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
 .wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
 h1{font-size:26px;margin:14px 0 4px}
 .sub{color:var(--muted);margin:0 0 16px}
@@ -120,7 +120,7 @@ img,video,iframe{max-width:100%}
 .modal{overflow:hidden}.modal .seg button{flex:1;width:auto;padding:12px 4px;font-size:15px;border-radius:12px;background:transparent;box-shadow:none}.modal .seg button.on{background:#eef2fb;color:#12203f}
 #fb:not(:empty){position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(13,21,38,.96);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.45)}#fb:not(:empty)>*{max-width:760px;margin-inline:auto}
 </style>
-</head>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet"></head>
 <body>
 <div class="wrap" id="app"></div>
 <div class="zoom hidden" id="zoom" onclick="if(event.target===this)closeZoom()"><button class="smallbtn close" onclick="closeZoom()">إغلاق ✕</button><img id="zoomImg" alt="السؤال مكبرًا"></div>
@@ -368,7 +368,7 @@ function finish(){
   window.scrollTo(0,0);
 }
 function openZoom(src){ document.getElementById("zoomImg").src=src; document.getElementById("zoom").classList.remove("hidden"); }
-function closeZoom(){ document.getElementById("zoom").classList.add("hidden"); }
+function closeZoom(){ document.getElementById("zoom").classList.add("hidden"); document.getElementById("zoomImg").removeAttribute("src"); }
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){ closeZoom(); return; }
   if(e.target && (e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")) return;
