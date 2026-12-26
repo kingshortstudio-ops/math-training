@@ -99,6 +99,8 @@ h1{font-size:34px;letter-spacing:-.5px}
 .flash{box-shadow:0 10px 28px rgba(0,0,0,.35)}
 details.plan{box-shadow:0 10px 28px rgba(0,0,0,.3)}
 .answers button.selected{background:linear-gradient(135deg,#4f9cf9,#7c3aed);border-color:#fff;color:#fff;opacity:1;box-shadow:0 0 0 3px rgba(79,156,249,.45)}
+.vid{width:100%;border-radius:18px;margin-bottom:12px;background:#000;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;margin-bottom:12px;background:#000;box-shadow:0 10px 28px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -183,7 +185,7 @@ function renderHome(){
         <span class="k">أخطاء حالية</span><span class="v red">${mistakeCount(ch.id)}</span>
       </div>
       <div class="bar"><i style="width:${pct}%"></i></div>
-      ${ch.videoUrl?`<a class="videobtn" href="${ch.videoUrl}" target="_blank" rel="noopener">${ch.videoLabel}</a>`:""}
+      ${ch.videoEmbed?`<iframe class="yt" loading="lazy" src="https://www.youtube.com/embed/${ch.videoEmbed}" title="فيديو شرح الباب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:ch.videoFile?`<video class="vid" controls preload="none" src="${ch.videoFile}"></video>`:ch.videoUrl?`<a class="videobtn" href="${ch.videoUrl}" target="_blank" rel="noopener">${ch.videoLabel}</a>`:""}
       <button class="btn" onclick="startSession(${ch.id})">${best?"تدرّب مرة ثانية":"ابدأ التدريب"}</button>
     </div>`;
   });
@@ -242,7 +244,7 @@ function renderQuestion(){
   h+=`<div class="bar"><i style="width:${s.idx/s.questions.length*100}%"></i></div>`;
   if(q.extraImage) h+=`<img class="extra" src="${IMAGES[q.extraImage]}" alt="الرسم البياني" onclick="openZoom(this.src)">`;
   const chObj=DATA.chapters.find(c=>c.id===s.chId);
-  if(chObj && chObj.videoUrl) h+=`<a class="videobtn" href="${chObj.videoUrl}" target="_blank" rel="noopener">${chObj.videoLabel}</a>`;
+  if(chObj && chObj.videoEmbed) h+=`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو شرح الباب</summary><iframe class="yt" loading="lazy" src="https://www.youtube.com/embed/${chObj.videoEmbed}" title="فيديو شرح الباب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></details>`; else if(chObj && chObj.videoFile) h+=`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو الشرح</summary><video class="vid" controls preload="none" src="${chObj.videoFile}"></video></details>`; else if(chObj && chObj.videoUrl) h+=`<a class="videobtn" href="${chObj.videoUrl}" target="_blank" rel="noopener">${chObj.videoLabel}</a>`;
   if(q.image) h+=`<img class="qimg" src="${IMAGES[q.image]}" alt="سؤال ${q.number}" onclick="openZoom(this.src)">`;
   if(q.text) h+=`<div class="qtext" ${q.rtl?'style="direction:rtl;text-align:right"':""}>${esc(q.text)}</div>`;
   h+=`<div class="answers${q.options?" text":""}">${["A","B","C","D"].map((L,i)=>`<button id="ans-${L}" onclick="answer('${L}')">${q.options?`<b>${L}</b> &nbsp;${esc(q.options[i])}`:L}</button>`).join("")}</div>`;
