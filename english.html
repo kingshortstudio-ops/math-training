@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدريب الإنجليزية — ثالث ثانوي</title>
+<style>
+:root{--bg:#0d1526;--card:#16213a;--card2:#1b2a4a;--text:#eef2fb;--muted:#9fb0cf;--blue:#4f9cf9;--blue2:#2f7de1;--green:#2fbf71;--red:#e5534b;--amber:#f5a623;--border:#26365c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:26px;margin:14px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin:0 0 14px}
+.newcard{background:#3a2c10;border-color:#7a5c17}
+.newcard h2{margin:0 0 6px;font-size:19px;color:#ffd27a}
+.newcard p{margin:0 0 12px;color:#f3e2b8;line-height:1.7}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:14px}
+.btn{display:block;width:100%;padding:15px;font-size:18px;font-weight:700;background:var(--blue);color:#fff}
+.btn:active{background:var(--blue2)}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.btn.warn{background:#8a6414}
+.btn.danger{background:#7c2d28}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.seg{display:flex;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:5px;gap:5px;margin-bottom:12px}
+.seg button{flex:1;padding:12px 4px;font-size:16px;font-weight:700;background:transparent;color:var(--muted);border-radius:12px}
+.seg button.on{background:#eef2fb;color:#12203f}
+.big{border-radius:18px;padding:18px;margin-bottom:14px;cursor:pointer;border:1px solid var(--border)}
+.big h2{margin:0 0 4px;font-size:23px}
+.big p{margin:0;opacity:.9}
+.mixed{background:linear-gradient(135deg,#3d8bfd,#2f6fd6);color:#fff}
+.mistakes{background:#3d1a1a;color:#ffb4ae}
+.chapter h3{margin:0;color:var(--blue);font-size:15px}
+.chapter h2{margin:2px 0;font-size:23px}
+.chapter .count{color:var(--muted);margin-bottom:12px}
+.stats{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin-bottom:14px}
+.stats .k{color:var(--muted)}
+.stats .v{text-align:left;font-weight:700}
+.red{color:#ff8a83}.green{color:#5eeaa0}
+.bar{height:9px;background:#0a1120;border-radius:99px;overflow:hidden;margin:10px 0 14px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.qimg{width:100%;border-radius:14px;background:#fff;display:block;cursor:zoom-in}
+.extra{width:min(420px,100%);margin:0 auto 12px;display:block;border-radius:14px;background:#fff}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.answers button{padding:20px;font-size:26px;font-weight:800;background:var(--card2);color:var(--text);border:2px solid var(--border)}
+.answers button.correct{background:#14532d;border-color:var(--green);color:#bbf7d0}
+.answers button.wrong{background:#5b1d1d;border-color:var(--red);color:#fecaca}
+.answers button:disabled{opacity:.85;cursor:default}
+.feedback{margin-top:16px;padding:14px;border-radius:14px;font-size:18px;font-weight:700;line-height:1.7}
+.feedback.ok{background:#123524;color:#8ff0b6}
+.feedback.bad{background:#3d1a1a;color:#ffb4ae}
+.feedback .note{display:block;font-size:15px;font-weight:400;margin-top:6px}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.topbar .title{font-weight:800;font-size:18px;flex:1}
+.smallbtn{padding:10px 14px;background:var(--card2);color:var(--text);border:1px solid var(--border);font-weight:700}
+.streak{font-size:19px;font-weight:800;color:#ffd27a}
+.hidden{display:none!important}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;overflow:auto;padding:16px}
+.zoom img{width:180%;max-width:none;background:#fff;border-radius:12px}
+.zoom .close{position:sticky;top:0;margin-bottom:10px}
+.result-score{font-size:44px;font-weight:900;text-align:center;margin:8px 0}
+.center{text-align:center}
+.mistake-item{border-top:1px solid var(--border);padding:14px 0}
+.mistake-item img{width:100%;border-radius:10px;background:#fff}
+.qtext{font-size:21px;line-height:1.7;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;direction:ltr;text-align:left}
+.answers.text{grid-template-columns:1fr}
+.answers.text button{font-size:17px;text-align:left;direction:ltr;padding:15px 18px;line-height:1.5}
+.answers.text button b{color:var(--blue)}
+.videobtn{display:block;text-align:center;text-decoration:none;padding:13px;font-size:16px;font-weight:700;background:#3a2c10;color:#ffd27a;border:1px solid #7a5c17;border-radius:14px;margin-bottom:12px}
+footer{color:var(--muted);text-align:center;font-size:14px;margin-top:22px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="zoom hidden" id="zoom"><button class="smallbtn close" onclick="closeZoom()">إغلاق ✕</button><img id="zoomImg" alt="السؤال مكبرًا"></div>
+<script>
+const DATA = {"subject": "الإنجليزية", "emoji": "🇬🇧", "subtitle": "106 أسئلة على 6 وحدات، قواعد ومفردات. تقدمك ينحفظ على جهازك.", "unitWord": "الوحدة", "chapters": [{"id": 1, "label": "Unit 1 — Grammar", "title": "Two Is Better Than One", "questions": [{"number": 1, "text": "A: You didn't call me yesterday. B: I _____ call you yesterday.", "options": ["do", "does", "did", "will"], "answer": "C"}, {"number": 2, "text": "We usually get along very well, but we _____ have arguments occasionally.", "options": ["do", "does", "did", "will"], "answer": "A"}, {"number": 3, "text": "He _____ like to talk.", "options": ["do", "does", "did", "will"], "answer": "B"}, {"number": 4, "text": "I know you want to go to Mexico on vacation, but I have _____ idea.", "options": ["other", "another", "others", "the other"], "answer": "B"}, {"number": 5, "text": "That was a good cup of coffee. I think I'll have _____.", "options": ["other", "others", "the other", "another"], "answer": "D"}, {"number": 6, "text": "I _____ enjoy his company.", "options": ["do", "does", "did", "will"], "answer": "A"}, {"number": 7, "text": "My friends have deep trust in _____. I know that none of them could let down the others.", "options": ["each other", "the others", "one another", "the other"], "answer": "A"}, {"number": 8, "text": "Many scientists feel that global warming can be reversed. _____ disagree.", "options": ["Other", "Another", "Others", "Each other"], "answer": "C"}, {"number": 9, "text": "Many scientists feel that global warming can be reversed. _____ scientists disagree.", "options": ["Other", "Others", "Another", "Each other"], "answer": "A"}], "videoUrl": "https://muse.ai/s/khtbr-sy-l-khtyrt-hsb-lwhdt-uxe6xfmxqtxd9hi/ZKkkQ8mRLhe4Jb0SJZuEMGhSPytjhvlGnK934h_E5do", "videoLabel": "🎬 فيديو شرح القواعد في الموقع الأصلي"}, {"id": 2, "label": "Unit 1 — Vocabulary", "title": "Two Is Better Than One", "questions": [{"number": 1, "text": "What is the meaning of 'legendary'?", "options": ["famous", "a person who starts or is involved in a new method or activity", "trusted to work well", "dedicated"], "answer": "A"}, {"number": 2, "text": "What is the meaning of 'extensive'?", "options": ["trusted to work well", "famous", "airplane manufacture, development, and design", "something that covers a wide range of ideas and details"], "answer": "D"}, {"number": 3, "text": "What is the meaning of 'pioneer'?", "options": ["famous", "a person who starts or is involved in a new method or activity", "dedicated", "something that covers a wide range of ideas and details"], "answer": "B"}, {"number": 4, "text": "What does 'on the same wavelength' mean?", "options": ["No problem.", "thinking the same thing", "a polite way to say you don't like something", "I agree with you completely."], "answer": "B"}, {"number": 5, "text": "What is the meaning of 'reliable'?", "options": ["airplane manufacture, development, and design", "dedicated", "trusted to work well", "famous"], "answer": "C"}, {"number": 6, "text": "What is the meaning of 'devoted'?", "options": ["dedicated", "famous", "trusted to work well", "airplane manufacture, development, and design"], "answer": "A"}, {"number": 7, "text": "What does 'No sweat.' mean?", "options": ["thinking the same thing", "a polite way to say you don't like something", "I agree with you completely.", "No problem."], "answer": "D"}, {"number": 8, "text": "What does 'not my cup of tea' mean?", "options": ["No problem.", "I agree with you completely.", "a polite way to say you don't like something", "thinking the same thing"], "answer": "C"}, {"number": 9, "text": "What is the meaning of 'aviation'?", "options": ["dedicated", "airplane manufacture, development, and design", "famous", "something that covers a wide range of ideas and details"], "answer": "B"}]}, {"id": 3, "label": "Unit 2 — Grammar", "title": "Influential People", "questions": [{"number": 1, "text": "She _____ care about money. But now she's become very materialistic.", "options": ["didn't use to", "didn't used to", "doesn't use to", "isn't used to"], "answer": "A"}, {"number": 2, "text": "I knew that company _____ be a great success.", "options": ["is going to", "was going to", "will go to", "has gone to"], "answer": "B"}, {"number": 3, "text": "He _____ live in a mansion. But he lost all his money and now he lives in a small apartment.", "options": ["is used to", "used to", "would", "use to"], "answer": "B"}, {"number": 4, "text": "He _____ live at home until he got a job.", "options": ["would", "used to", "is used to", "will"], "answer": "B"}, {"number": 5, "text": "Some people think it's crazy that he works seven days a week. But he _____ it.", "options": ["used to", "would", "did use to", "is used to"], "answer": "D"}, {"number": 6, "text": "Although she is a millionaire now, she _____ shopping in expensive stores.", "options": ["isn't use to", "isn't used to", "didn't used to", "doesn't use to"], "answer": "B"}, {"number": 7, "text": "When I was a child, I _____ dream of being a millionaire. = When I was a child, I _____ dream of being a millionaire.", "options": ["would / used to", "used to / would", "will / used to", "would / is used to"], "answer": "A"}, {"number": 8, "text": "He _____ spend the money, but he decided to invest it in the stock market instead.", "options": ["will", "was going to", "is going to", "has gone to"], "answer": "B"}], "videoUrl": "https://muse.ai/s/khtbr-sy-l-khtyrt-hsb-lwhdt-uxe6xfmxqtxd9hi/ZKkkQ8mRLhe4Jb0SJZuEMGhSPytjhvlGnK934h_E5do", "videoLabel": "🎬 فيديو شرح القواعد في الموقع الأصلي"}, {"id": 4, "label": "Unit 2 — Vocabulary", "title": "Influential People", "questions": [{"number": 1, "text": "What does 'don't mind' mean?", "options": ["to think through many possibilities over and over without coming to a decision", "to reserve something, usually money, for a future need", "money", "not annoyed or bothered by"], "answer": "D"}, {"number": 2, "text": "What does 'cash' mean?", "options": ["money", "to think through many possibilities over and over without coming to a decision", "greatly annoy or irritate", "to decide not to do something because you are too scared or nervous"], "answer": "A"}, {"number": 3, "text": "What does 'get cold feet' mean?", "options": ["greatly annoy or irritate", "to decide not to do something because you are too scared or nervous", "not annoyed or bothered by", "money"], "answer": "B"}, {"number": 4, "text": "What does 'go (around) in circles' mean?", "options": ["not annoyed or bothered by", "money", "to reserve something, usually money, for a future need", "to think through many possibilities over and over without coming to a decision"], "answer": "D"}, {"number": 5, "text": "What does 'drive someone crazy' mean?", "options": ["money", "to decide not to do something because you are too scared or nervous", "greatly annoy or irritate", "to think through many possibilities over and over without coming to a decision"], "answer": "C"}, {"number": 6, "text": "What does 'put (something) aside for a rainy day' mean?", "options": ["not annoyed or bothered by", "money", "to reserve something, usually money, for a future need", "greatly annoy or irritate"], "answer": "C"}]}, {"id": 5, "label": "Unit 3 — Grammar", "title": "What Will They Think of Next?", "questions": [{"number": 1, "text": "By the year 2033, people _____ for 130 years.", "options": ["will fly", "will have been flying", "will have flown", "have been flying"], "answer": "B"}, {"number": 2, "text": "_____ working on his invention, he's _____ let me try it out.", "options": ["When he finishes / going to", "When he finished / going to", "When he will finish / will", "While he finishes / going to"], "answer": "A"}, {"number": 3, "text": "My father _____ keep using his old-fashioned cord phone _____.", "options": ["will / until it breaks", "would / until it breaks", "will / when it breaks", "is / until it breaks"], "answer": "A"}, {"number": 4, "text": "By 2030, I _____ in Sao Paulo for 15 years.", "options": ["will have lived", "will live", "have been living", "will have been lived"], "answer": "A"}, {"number": 5, "text": "By 2030, I _____ in Sao Paulo for 15 years.", "options": ["will live", "will have been living", "will be living", "have lived"], "answer": "B"}, {"number": 6, "text": "By the time my children are grown, scientists _____ a solution to global warming.", "options": ["will find", "have found", "will have found", "will be finding"], "answer": "C"}, {"number": 7, "text": "The car company _____ their new models by November.", "options": ["will introduce", "will have introduce", "have introduced", "will have introduced"], "answer": "D"}], "videoUrl": "https://muse.ai/s/khtbr-sy-l-khtyrt-hsb-lwhdt-uxe6xfmxqtxd9hi/ZKkkQ8mRLhe4Jb0SJZuEMGhSPytjhvlGnK934h_E5do", "videoLabel": "🎬 فيديو شرح القواعد في الموقع الأصلي"}, {"id": 6, "label": "Unit 3 — Vocabulary", "title": "What Will They Think of Next?", "questions": [{"number": 1, "text": "What is the meaning of 'rank'?", "options": ["paths for electrical currents", "position in an ordered group", "shortened", "decided"], "answer": "B"}, {"number": 2, "text": "What is the meaning of 'span'?", "options": ["covering a wide range or area", "paths for electrical currents", "decided", "extend across"], "answer": "D"}, {"number": 3, "text": "What is the meaning of 'extensively'?", "options": ["position in an ordered group", "decided", "extend across", "covering a wide range or area"], "answer": "D"}, {"number": 4, "text": "What does 'go with the flow' mean?", "options": ["excitement created by a large amount of publicity", "look at something in order to evaluate it", "carrying, especially something heavy or awkward", "accept things"], "answer": "D"}, {"number": 5, "text": "What is the meaning of 'determined'?", "options": ["decided", "extend across", "shortened", "covering a wide range or area"], "answer": "A"}, {"number": 6, "text": "What does 'check out' mean?", "options": ["look at something in order to evaluate it", "leave, get rid of", "accept things", "carrying, especially something heavy or awkward"], "answer": "A"}, {"number": 7, "text": "What does 'hoopla' mean?", "options": ["accept things", "excitement created by a large amount of publicity", "leave, get rid of", "look at something in order to evaluate it"], "answer": "B"}, {"number": 8, "text": "What does 'lugging' mean?", "options": ["leave, get rid of", "carrying, especially something heavy or awkward", "look at something in order to evaluate it", "accept things"], "answer": "B"}, {"number": 9, "text": "What is the meaning of 'condensed'?", "options": ["covering a wide range or area", "shortened", "position in an ordered group", "paths for electrical currents"], "answer": "B"}, {"number": 10, "text": "What is the meaning of 'circuits'?", "options": ["shortened", "decided", "paths for electrical currents", "extend across"], "answer": "C"}, {"number": 11, "text": "What does 'ditch' mean?", "options": ["excitement created by a large amount of publicity", "accept things", "leave, get rid of", "carrying, especially something heavy or awkward"], "answer": "C"}]}, {"id": 7, "label": "Unit 4 — Grammar", "title": "The World of TV", "questions": [{"number": 1, "text": "The conference hall wasn't air-conditioned, _____ I demanded a refund.", "options": ["but", "so", "yet", "and"], "answer": "B"}, {"number": 2, "text": "He is _____ hardworking, _____ intelligent.", "options": ["either...or", "not only...but also", "both...and", "neither...nor"], "answer": "B"}, {"number": 3, "text": "_____ my brothers _____ my uncle wants to see that documentary.", "options": ["Both...and", "Either...or", "Neither...nor", "Not Only...but also"], "answer": "C"}, {"number": 4, "text": "I liked the book, _____ I hated the film.", "options": ["yet", "but", "so", "and"], "answer": "A"}, {"number": 5, "text": "I _____ part online.", "options": ["order the engine", "ordering the engine", "ordered the engine", "ordered an engine"], "answer": "C"}, {"number": 6, "text": "I ordered the engine part online, _____ now I can't find the confirmation number.", "options": ["and", "so", "yet", "but"], "answer": "D"}, {"number": 7, "text": "My favorite film is _____ Sonic the Hedgehog _____ The Lion King.", "options": ["either...or", "both...and", "neither...nor", "not only...but also"], "answer": "A"}, {"number": 8, "text": "_____ my uncle _____ my brothers want to see that documentary.", "options": ["Either...or", "Neither...nor", "Both...and", "Not Only...but also"], "answer": "B"}, {"number": 9, "text": "_____ my father _____ his boss were present in the meeting.", "options": ["Either...or", "Neither...nor", "Not Only...but also", "Both...and"], "answer": "D"}], "videoUrl": "https://muse.ai/s/khtbr-sy-l-khtyrt-hsb-lwhdt-uxe6xfmxqtxd9hi/ZKkkQ8mRLhe4Jb0SJZuEMGhSPytjhvlGnK934h_E5do", "videoLabel": "🎬 فيديو شرح القواعد في الموقع الأصلي"}, {"id": 8, "label": "Unit 4 — Vocabulary", "title": "The World of TV", "questions": [{"number": 1, "text": "What does 'doze off' mean?", "options": ["not easy to believe", "something so common that it doesn't have much value", "really, very", "fall asleep"], "answer": "D"}, {"number": 2, "text": "What does 'a dime a dozen' mean?", "options": ["really, very", "fall asleep", "something so common that it doesn't have much value", "not easy to believe"], "answer": "C"}, {"number": 3, "text": "What does 'just' mean?", "options": ["not easy to believe", "fall asleep", "something so common that it doesn't have much value", "really, very"], "answer": "D"}, {"number": 4, "text": "What does 'hard to swallow' mean?", "options": ["fall asleep", "not easy to believe", "really, very", "something so common that it doesn't have much value"], "answer": "B"}]}, {"id": 9, "label": "Unit 5 — Grammar", "title": "Do You Really Need It?", "questions": [{"number": 1, "text": "We're going to the picnic, _____.", "options": ["even if it rains", "if it rains", "unless it rains", "because it rains"], "answer": "A"}, {"number": 2, "text": "I left my wallet at home, _____.", "options": ["so that I wouldn't be tempted to buy anything", "so that I won't be tempted to buy anything", "in order to I wouldn't be tempted to buy anything", "because I wouldn't be tempted to buy anything"], "answer": "A"}, {"number": 3, "text": "They closed the store early, _____.", "options": ["since there were no customers", "unless there were no customers", "if there were no customers", "when there were no customers"], "answer": "A"}, {"number": 4, "text": "The advertisements were placed _____.", "options": ["wherever you could imagine", "everywhere you could imagine", "anywhere you could imagine", "somewhere you could imagine"], "answer": "B"}, {"number": 5, "text": "They went to the mall, _____.", "options": ["because of the sale", "because of the rain", "in case of the sale", "instead of the sale"], "answer": "A"}, {"number": 6, "text": "I'll write down my phone number _____.", "options": ["unless you need it", "because you need it", "so that you need it", "in case you need it"], "answer": "D"}, {"number": 7, "text": "He buys something _____.", "options": ["where he goes", "everywhere he goes", "whenever he goes", "wherever he goes"], "answer": "D"}, {"number": 8, "text": "_____, I bought two pairs.", "options": ["Because the shoes were on sale", "Unless the shoes were on sale", "If the shoes were on sale", "Because the shoes are on sale"], "answer": "A"}, {"number": 9, "text": "Advertisements use many techniques _____.", "options": ["in order to convince people to buy products", "in order to convincing people to buy products", "so that convince people to buy products", "because of convince people to buy products"], "answer": "A"}, {"number": 10, "text": "Don't buy that dress _____.", "options": ["if you really need it", "unless you really need it", "because you really need it", "when you really need it"], "answer": "B"}, {"number": 11, "text": "We won't go to the picnic _____.", "options": ["even if it rains", "if it doesn't rain", "if it rains", "because it rains"], "answer": "C"}], "videoUrl": "https://muse.ai/s/khtbr-sy-l-khtyrt-hsb-lwhdt-uxe6xfmxqtxd9hi/ZKkkQ8mRLhe4Jb0SJZuEMGhSPytjhvlGnK934h_E5do", "videoLabel": "🎬 فيديو شرح القواعد في الموقع الأصلي"}, {"id": 10, "label": "Unit 5 — Vocabulary", "title": "Do You Really Need It?", "questions": [{"number": 1, "text": "What is the meaning of 'revolutionary'?", "options": ["respect", "having high-class tastes", "causing big change", "meant or planned"], "answer": "C"}, {"number": 2, "text": "What is the meaning of 'admire'?", "options": ["respect", "causing big change", "meant or planned", "combination of ingredients"], "answer": "A"}, {"number": 3, "text": "What does 'broke' mean?", "options": ["waste money", "out of money", "spend up to the limit", "leave quickly"], "answer": "B"}, {"number": 4, "text": "What is the meaning of 'sophisticated'?", "options": ["having high-class tastes", "respect", "the name that identifies a product or manufacturer", "causing big change"], "answer": "A"}, {"number": 5, "text": "What is the meaning of 'intended'?", "options": ["causing big change", "meant or planned", "belonging only to one (company)", "combination of ingredients"], "answer": "B"}, {"number": 6, "text": "What is the meaning of 'brand'?", "options": ["having high-class tastes", "belonging only to one (company)", "the name that identifies a product or manufacturer", "respect"], "answer": "C"}, {"number": 7, "text": "What is the meaning of 'exclusive'?", "options": ["combination of ingredients", "meant or planned", "causing big change", "belonging only to one (company)"], "answer": "D"}, {"number": 8, "text": "What is the meaning of 'formula'?", "options": ["combination of ingredients", "having high-class tastes", "respect", "the name that identifies a product or manufacturer"], "answer": "A"}, {"number": 9, "text": "What does 'blow' mean?", "options": ["out of money", "spend up to the limit", "leave quickly", "waste money"], "answer": "D"}, {"number": 10, "text": "What does 'beat it' mean?", "options": ["waste money", "spend up to the limit", "leave quickly", "out of money"], "answer": "C"}, {"number": 11, "text": "What does 'max out' mean?", "options": ["leave quickly", "waste money", "spend up to the limit", "out of money"], "answer": "C"}]}, {"id": 11, "label": "Unit 6 — Grammar", "title": "The Gender Divide", "questions": [{"number": 1, "text": "I _____ you that I have a secret.", "options": ["regret telling", "regret to tell", "regrets to tell", "regret to telling"], "answer": "B"}, {"number": 2, "text": "My sister isn't good at remembering special occasions, _____.", "options": ["but my mother does", "but my mother is", "but my mother isn't", "and my mother is"], "answer": "B"}, {"number": 3, "text": "_____ to settle an argument can be awkward.", "options": ["Being asked", "To be asked", "Asking", "Being ask"], "answer": "A"}, {"number": 4, "text": "He always _____ his grandparents a gift on special holidays.", "options": ["remembers sending", "remember to send", "remembers to send", "remembers to sending"], "answer": "C"}, {"number": 5, "text": "John doesn't get frustrated easily, _____.", "options": ["but Sam is", "but Sam doesn't", "but Sam does", "and Sam does"], "answer": "C"}, {"number": 6, "text": "He _____ gifts last year.", "options": ["remembers to send", "remembers sending", "remember sending", "remembers to sending"], "answer": "B"}, {"number": 7, "text": "We _____ the sunset.", "options": ["stopped to watch", "stopped watching", "stop watching", "stopped to watching"], "answer": "B"}, {"number": 8, "text": "We _____ the sunset.", "options": ["stopped watching", "stop to watch", "stopped to watching", "stopped to watch"], "answer": "D"}, {"number": 9, "text": "She sometimes _____.", "options": ["forgets calling", "forget to call", "forgets to calling", "forgets to call"], "answer": "D"}, {"number": 10, "text": "Everybody wants _____ by somebody.", "options": ["being respected", "to respect", "to be respecting", "to be respected"], "answer": "D"}, {"number": 11, "text": "I _____ them, but they didn't answer the phone.", "options": ["tried reaching", "try to reach", "tried to reach", "tried to reaching"], "answer": "C"}, {"number": 12, "text": "He enjoys outdoor activities, _____.", "options": ["and his son is too", "and his son does either", "but his son does too", "and his son does too"], "answer": "D"}, {"number": 13, "text": "We don't like going for walks in this heat, _____.", "options": ["and he doesn't too", "and he doesn't either", "and he does too", "but he doesn't either"], "answer": "B"}, {"number": 14, "text": "She sometimes _____.", "options": ["forgets calling", "forget calling", "forgets to calling", "forgets call"], "answer": "A"}, {"number": 15, "text": "I _____ them by email.", "options": ["tried to reach", "tried reaching", "try reaching", "tried to reaching"], "answer": "B"}, {"number": 16, "text": "I _____ you my secret.", "options": ["regret to tell", "regrets telling", "regret telling", "regret to telling"], "answer": "C"}], "videoUrl": "https://muse.ai/s/khtbr-sy-l-khtyrt-hsb-lwhdt-uxe6xfmxqtxd9hi/ZKkkQ8mRLhe4Jb0SJZuEMGhSPytjhvlGnK934h_E5do", "videoLabel": "🎬 فيديو شرح القواعد في الموقع الأصلي"}, {"id": 12, "label": "Unit 6 — Vocabulary", "title": "The Gender Divide", "questions": [{"number": 1, "text": "What does 'know (something) like the back of my hand' mean?", "options": ["used to emphasize location", "for a very long time", "make something small seem very important", "know something very well"], "answer": "D"}, {"number": 2, "text": "What does 'make a big deal about' mean?", "options": ["know something very well", "make something small seem very important", "for a very long time", "I agree with you completely."], "answer": "B"}, {"number": 3, "text": "What does 'You can say that again.' mean?", "options": ["know something very well", "for a very long time", "I agree with you completely.", "make something small seem very important"], "answer": "C"}, {"number": 4, "text": "What does 'over' mean?", "options": ["for a very long time", "used to emphasize location", "I agree with you completely.", "know something very well"], "answer": "B"}, {"number": 5, "text": "What does 'for ages' mean?", "options": ["for a very long time", "I agree with you completely.", "know something very well", "used to emphasize location"], "answer": "A"}]}, {"id": 13, "label": "شامل", "title": "أسئلة القواعد بالكامل", "excludeFromMixed": true, "questions": [{"number": 1, "text": "A: You didn't call me yesterday. B: I _____ call you yesterday.", "options": ["do", "does", "did", "will"], "answer": "C"}, {"number": 2, "text": "We usually get along very well, but we _____ have arguments occasionally.", "options": ["do", "does", "did", "will"], "answer": "A"}, {"number": 3, "text": "He _____ like to talk.", "options": ["do", "does", "did", "will"], "answer": "B"}, {"number": 4, "text": "I know you want to go to Mexico on vacation, but I have _____ idea.", "options": ["other", "another", "others", "the other"], "answer": "B"}, {"number": 5, "text": "That was a good cup of coffee. I think I'll have _____.", "options": ["other", "others", "the other", "another"], "answer": "D"}, {"number": 6, "text": "I _____ enjoy his company.", "options": ["do", "does", "did", "will"], "answer": "A"}, {"number": 7, "text": "My friends have deep trust in _____. I know that none of them could let down the others.", "options": ["each other", "the others", "one another", "the other"], "answer": "A"}, {"number": 8, "text": "Many scientists feel that global warming can be reversed. _____ disagree.", "options": ["Other", "Another", "Others", "Each other"], "answer": "C"}, {"number": 9, "text": "Many scientists feel that global warming can be reversed. _____ scientists disagree.", "options": ["Other", "Others", "Another", "Each other"], "answer": "A"}, {"number": 10, "text": "She _____ care about money. But now she's become very materialistic.", "options": ["didn't use to", "didn't used to", "doesn't use to", "isn't used to"], "answer": "A"}, {"number": 11, "text": "I knew that company _____ be a great success.", "options": ["is going to", "was going to", "will go to", "has gone to"], "answer": "B"}, {"number": 12, "text": "He _____ live in a mansion. But he lost all his money and now he lives in a small apartment.", "options": ["is used to", "used to", "would", "use to"], "answer": "B"}, {"number": 13, "text": "He _____ live at home until he got a job.", "options": ["would", "used to", "is used to", "will"], "answer": "B"}, {"number": 14, "text": "Some people think it's crazy that he works seven days a week. But he _____ it.", "options": ["used to", "would", "did use to", "is used to"], "answer": "D"}, {"number": 15, "text": "Although she is a millionaire now, she _____ shopping in expensive stores.", "options": ["isn't use to", "isn't used to", "didn't used to", "doesn't use to"], "answer": "B"}, {"number": 16, "text": "When I was a child, I _____ dream of being a millionaire. = When I was a child, I _____ dream of being a millionaire.", "options": ["would / used to", "used to / would", "will / used to", "would / is used to"], "answer": "A"}, {"number": 17, "text": "He _____ spend the money, but he decided to invest it in the stock market instead.", "options": ["will", "was going to", "is going to", "has gone to"], "answer": "B"}, {"number": 18, "text": "By the year 2033, people _____ for 130 years.", "options": ["will fly", "will have been flying", "will have flown", "have been flying"], "answer": "B"}, {"number": 19, "text": "_____ working on his invention, he's _____ let me try it out.", "options": ["When he finishes / going to", "When he finished / going to", "When he will finish / will", "While he finishes / going to"], "answer": "A"}, {"number": 20, "text": "My father _____ keep using his old-fashioned cord phone _____.", "options": ["will / until it breaks", "would / until it breaks", "will / when it breaks", "is / until it breaks"], "answer": "A"}, {"number": 21, "text": "By 2030, I _____ in Sao Paulo for 15 years.", "options": ["will have lived", "will live", "have been living", "will have been lived"], "answer": "A"}, {"number": 22, "text": "By 2030, I _____ in Sao Paulo for 15 years.", "options": ["will live", "will have been living", "will be living", "have lived"], "answer": "B"}, {"number": 23, "text": "By the time my children are grown, scientists _____ a solution to global warming.", "options": ["will find", "have found", "will have found", "will be finding"], "answer": "C"}, {"number": 24, "text": "The car company _____ their new models by November.", "options": ["will introduce", "will have introduce", "have introduced", "will have introduced"], "answer": "D"}, {"number": 25, "text": "The conference hall wasn't air-conditioned, _____ I demanded a refund.", "options": ["but", "so", "yet", "and"], "answer": "B"}, {"number": 26, "text": "He is _____ hardworking, _____ intelligent.", "options": ["either...or", "not only...but also", "both...and", "neither...nor"], "answer": "B"}, {"number": 27, "text": "_____ my brothers _____ my uncle wants to see that documentary.", "options": ["Both...and", "Either...or", "Neither...nor", "Not Only...but also"], "answer": "C"}, {"number": 28, "text": "I liked the book, _____ I hated the film.", "options": ["yet", "but", "so", "and"], "answer": "A"}, {"number": 29, "text": "I _____ part online.", "options": ["order the engine", "ordering the engine", "ordered the engine", "ordered an engine"], "answer": "C"}, {"number": 30, "text": "I ordered the engine part online, _____ now I can't find the confirmation number.", "options": ["and", "so", "yet", "but"], "answer": "D"}, {"number": 31, "text": "My favorite film is _____ Sonic the Hedgehog _____ The Lion King.", "options": ["either...or", "both...and", "neither...nor", "not only...but also"], "answer": "A"}, {"number": 32, "text": "_____ my uncle _____ my brothers want to see that documentary.", "options": ["Either...or", "Neither...nor", "Both...and", "Not Only...but also"], "answer": "B"}, {"number": 33, "text": "_____ my father _____ his boss were present in the meeting.", "options": ["Either...or", "Neither...nor", "Not Only...but also", "Both...and"], "answer": "D"}, {"number": 34, "text": "We're going to the picnic, _____.", "options": ["even if it rains", "if it rains", "unless it rains", "because it rains"], "answer": "A"}, {"number": 35, "text": "I left my wallet at home, _____.", "options": ["so that I wouldn't be tempted to buy anything", "so that I won't be tempted to buy anything", "in order to I wouldn't be tempted to buy anything", "because I wouldn't be tempted to buy anything"], "answer": "A"}, {"number": 36, "text": "They closed the store early, _____.", "options": ["since there were no customers", "unless there were no customers", "if there were no customers", "when there were no customers"], "answer": "A"}, {"number": 37, "text": "The advertisements were placed _____.", "options": ["wherever you could imagine", "everywhere you could imagine", "anywhere you could imagine", "somewhere you could imagine"], "answer": "B"}, {"number": 38, "text": "They went to the mall, _____.", "options": ["because of the sale", "because of the rain", "in case of the sale", "instead of the sale"], "answer": "A"}, {"number": 39, "text": "I'll write down my phone number _____.", "options": ["unless you need it", "because you need it", "so that you need it", "in case you need it"], "answer": "D"}, {"number": 40, "text": "He buys something _____.", "options": ["where he goes", "everywhere he goes", "whenever he goes", "wherever he goes"], "answer": "D"}, {"number": 41, "text": "_____, I bought two pairs.", "options": ["Because the shoes were on sale", "Unless the shoes were on sale", "If the shoes were on sale", "Because the shoes are on sale"], "answer": "A"}, {"number": 42, "text": "Advertisements use many techniques _____.", "options": ["in order to convince people to buy products", "in order to convincing people to buy products", "so that convince people to buy products", "because of convince people to buy products"], "answer": "A"}, {"number": 43, "text": "Don't buy that dress _____.", "options": ["if you really need it", "unless you really need it", "because you really need it", "when you really need it"], "answer": "B"}, {"number": 44, "text": "We won't go to the picnic _____.", "options": ["even if it rains", "if it doesn't rain", "if it rains", "because it rains"], "answer": "C"}, {"number": 45, "text": "I _____ you that I have a secret.", "options": ["regret telling", "regret to tell", "regrets to tell", "regret to telling"], "answer": "B"}, {"number": 46, "text": "My sister isn't good at remembering special occasions, _____.", "options": ["but my mother does", "but my mother is", "but my mother isn't", "and my mother is"], "answer": "B"}, {"number": 47, "text": "_____ to settle an argument can be awkward.", "options": ["Being asked", "To be asked", "Asking", "Being ask"], "answer": "A"}, {"number": 48, "text": "He always _____ his grandparents a gift on special holidays.", "options": ["remembers sending", "remember to send", "remembers to send", "remembers to sending"], "answer": "C"}, {"number": 49, "text": "John doesn't get frustrated easily, _____.", "options": ["but Sam is", "but Sam doesn't", "but Sam does", "and Sam does"], "answer": "C"}, {"number": 50, "text": "He _____ gifts last year.", "options": ["remembers to send", "remembers sending", "remember sending", "remembers to sending"], "answer": "B"}, {"number": 51, "text": "We _____ the sunset.", "options": ["stopped to watch", "stopped watching", "stop watching", "stopped to watching"], "answer": "B"}, {"number": 52, "text": "We _____ the sunset.", "options": ["stopped watching", "stop to watch", "stopped to watching", "stopped to watch"], "answer": "D"}, {"number": 53, "text": "She sometimes _____.", "options": ["forgets calling", "forget to call", "forgets to calling", "forgets to call"], "answer": "D"}, {"number": 54, "text": "Everybody wants _____ by somebody.", "options": ["being respected", "to respect", "to be respecting", "to be respected"], "answer": "D"}, {"number": 55, "text": "I _____ them, but they didn't answer the phone.", "options": ["tried reaching", "try to reach", "tried to reach", "tried to reaching"], "answer": "C"}, {"number": 56, "text": "He enjoys outdoor activities, _____.", "options": ["and his son is too", "and his son does either", "but his son does too", "and his son does too"], "answer": "D"}, {"number": 57, "text": "We don't like going for walks in this heat, _____.", "options": ["and he doesn't too", "and he doesn't either", "and he does too", "but he doesn't either"], "answer": "B"}, {"number": 58, "text": "She sometimes _____.", "options": ["forgets calling", "forget calling", "forgets to calling", "forgets call"], "answer": "A"}, {"number": 59, "text": "I _____ them by email.", "options": ["tried to reach", "tried reaching", "try reaching", "tried to reaching"], "answer": "B"}, {"number": 60, "text": "I _____ you my secret.", "options": ["regret to tell", "regrets telling", "regret telling", "regret to telling"], "answer": "C"}]}, {"id": 14, "label": "شامل", "title": "أسئلة المفردات بالكامل", "excludeFromMixed": true, "questions": [{"number": 1, "text": "What is the meaning of 'legendary'?", "options": ["famous", "a person who starts or is involved in a new method or activity", "trusted to work well", "dedicated"], "answer": "A"}, {"number": 2, "text": "What is the meaning of 'extensive'?", "options": ["trusted to work well", "famous", "airplane manufacture, development, and design", "something that covers a wide range of ideas and details"], "answer": "D"}, {"number": 3, "text": "What is the meaning of 'pioneer'?", "options": ["famous", "a person who starts or is involved in a new method or activity", "dedicated", "something that covers a wide range of ideas and details"], "answer": "B"}, {"number": 4, "text": "What does 'on the same wavelength' mean?", "options": ["No problem.", "thinking the same thing", "a polite way to say you don't like something", "I agree with you completely."], "answer": "B"}, {"number": 5, "text": "What is the meaning of 'reliable'?", "options": ["airplane manufacture, development, and design", "dedicated", "trusted to work well", "famous"], "answer": "C"}, {"number": 6, "text": "What is the meaning of 'devoted'?", "options": ["dedicated", "famous", "trusted to work well", "airplane manufacture, development, and design"], "answer": "A"}, {"number": 7, "text": "What does 'No sweat.' mean?", "options": ["thinking the same thing", "a polite way to say you don't like something", "I agree with you completely.", "No problem."], "answer": "D"}, {"number": 8, "text": "What does 'not my cup of tea' mean?", "options": ["No problem.", "I agree with you completely.", "a polite way to say you don't like something", "thinking the same thing"], "answer": "C"}, {"number": 9, "text": "What is the meaning of 'aviation'?", "options": ["dedicated", "airplane manufacture, development, and design", "famous", "something that covers a wide range of ideas and details"], "answer": "B"}, {"number": 10, "text": "What does 'don't mind' mean?", "options": ["to think through many possibilities over and over without coming to a decision", "to reserve something, usually money, for a future need", "money", "not annoyed or bothered by"], "answer": "D"}, {"number": 11, "text": "What does 'cash' mean?", "options": ["money", "to think through many possibilities over and over without coming to a decision", "greatly annoy or irritate", "to decide not to do something because you are too scared or nervous"], "answer": "A"}, {"number": 12, "text": "What does 'get cold feet' mean?", "options": ["greatly annoy or irritate", "to decide not to do something because you are too scared or nervous", "not annoyed or bothered by", "money"], "answer": "B"}, {"number": 13, "text": "What does 'go (around) in circles' mean?", "options": ["not annoyed or bothered by", "money", "to reserve something, usually money, for a future need", "to think through many possibilities over and over without coming to a decision"], "answer": "D"}, {"number": 14, "text": "What does 'drive someone crazy' mean?", "options": ["money", "to decide not to do something because you are too scared or nervous", "greatly annoy or irritate", "to think through many possibilities over and over without coming to a decision"], "answer": "C"}, {"number": 15, "text": "What does 'put (something) aside for a rainy day' mean?", "options": ["not annoyed or bothered by", "money", "to reserve something, usually money, for a future need", "greatly annoy or irritate"], "answer": "C"}, {"number": 16, "text": "What is the meaning of 'rank'?", "options": ["paths for electrical currents", "position in an ordered group", "shortened", "decided"], "answer": "B"}, {"number": 17, "text": "What is the meaning of 'span'?", "options": ["covering a wide range or area", "paths for electrical currents", "decided", "extend across"], "answer": "D"}, {"number": 18, "text": "What is the meaning of 'extensively'?", "options": ["position in an ordered group", "decided", "extend across", "covering a wide range or area"], "answer": "D"}, {"number": 19, "text": "What does 'go with the flow' mean?", "options": ["excitement created by a large amount of publicity", "look at something in order to evaluate it", "carrying, especially something heavy or awkward", "accept things"], "answer": "D"}, {"number": 20, "text": "What is the meaning of 'determined'?", "options": ["decided", "extend across", "shortened", "covering a wide range or area"], "answer": "A"}, {"number": 21, "text": "What does 'check out' mean?", "options": ["look at something in order to evaluate it", "leave, get rid of", "accept things", "carrying, especially something heavy or awkward"], "answer": "A"}, {"number": 22, "text": "What does 'hoopla' mean?", "options": ["accept things", "excitement created by a large amount of publicity", "leave, get rid of", "look at something in order to evaluate it"], "answer": "B"}, {"number": 23, "text": "What does 'lugging' mean?", "options": ["leave, get rid of", "carrying, especially something heavy or awkward", "look at something in order to evaluate it", "accept things"], "answer": "B"}, {"number": 24, "text": "What is the meaning of 'condensed'?", "options": ["covering a wide range or area", "shortened", "position in an ordered group", "paths for electrical currents"], "answer": "B"}, {"number": 25, "text": "What is the meaning of 'circuits'?", "options": ["shortened", "decided", "paths for electrical currents", "extend across"], "answer": "C"}, {"number": 26, "text": "What does 'ditch' mean?", "options": ["excitement created by a large amount of publicity", "accept things", "leave, get rid of", "carrying, especially something heavy or awkward"], "answer": "C"}, {"number": 27, "text": "What does 'doze off' mean?", "options": ["not easy to believe", "something so common that it doesn't have much value", "really, very", "fall asleep"], "answer": "D"}, {"number": 28, "text": "What does 'a dime a dozen' mean?", "options": ["really, very", "fall asleep", "something so common that it doesn't have much value", "not easy to believe"], "answer": "C"}, {"number": 29, "text": "What does 'just' mean?", "options": ["not easy to believe", "fall asleep", "something so common that it doesn't have much value", "really, very"], "answer": "D"}, {"number": 30, "text": "What does 'hard to swallow' mean?", "options": ["fall asleep", "not easy to believe", "really, very", "something so common that it doesn't have much value"], "answer": "B"}, {"number": 31, "text": "What is the meaning of 'revolutionary'?", "options": ["respect", "having high-class tastes", "causing big change", "meant or planned"], "answer": "C"}, {"number": 32, "text": "What is the meaning of 'admire'?", "options": ["respect", "causing big change", "meant or planned", "combination of ingredients"], "answer": "A"}, {"number": 33, "text": "What does 'broke' mean?", "options": ["waste money", "out of money", "spend up to the limit", "leave quickly"], "answer": "B"}, {"number": 34, "text": "What is the meaning of 'sophisticated'?", "options": ["having high-class tastes", "respect", "the name that identifies a product or manufacturer", "causing big change"], "answer": "A"}, {"number": 35, "text": "What is the meaning of 'intended'?", "options": ["causing big change", "meant or planned", "belonging only to one (company)", "combination of ingredients"], "answer": "B"}, {"number": 36, "text": "What is the meaning of 'brand'?", "options": ["having high-class tastes", "belonging only to one (company)", "the name that identifies a product or manufacturer", "respect"], "answer": "C"}, {"number": 37, "text": "What is the meaning of 'exclusive'?", "options": ["combination of ingredients", "meant or planned", "causing big change", "belonging only to one (company)"], "answer": "D"}, {"number": 38, "text": "What is the meaning of 'formula'?", "options": ["combination of ingredients", "having high-class tastes", "respect", "the name that identifies a product or manufacturer"], "answer": "A"}, {"number": 39, "text": "What does 'blow' mean?", "options": ["out of money", "spend up to the limit", "leave quickly", "waste money"], "answer": "D"}, {"number": 40, "text": "What does 'beat it' mean?", "options": ["waste money", "spend up to the limit", "leave quickly", "out of money"], "answer": "C"}, {"number": 41, "text": "What does 'max out' mean?", "options": ["leave quickly", "waste money", "spend up to the limit", "out of money"], "answer": "C"}, {"number": 42, "text": "What does 'know (something) like the back of my hand' mean?", "options": ["used to emphasize location", "for a very long time", "make something small seem very important", "know something very well"], "answer": "D"}, {"number": 43, "text": "What does 'make a big deal about' mean?", "options": ["know something very well", "make something small seem very important", "for a very long time", "I agree with you completely."], "answer": "B"}, {"number": 44, "text": "What does 'You can say that again.' mean?", "options": ["know something very well", "for a very long time", "I agree with you completely.", "make something small seem very important"], "answer": "C"}, {"number": 45, "text": "What does 'over' mean?", "options": ["for a very long time", "used to emphasize location", "I agree with you completely.", "know something very well"], "answer": "B"}, {"number": 46, "text": "What does 'for ages' mean?", "options": ["for a very long time", "I agree with you completely.", "know something very well", "used to emphasize location"], "answer": "A"}]}]};
+const IMAGES = {};
+const KEY = "englishTrainingV1";
+let store = load();
+let mode = "training"; // training | exam | mastery
+let order = "seq"; // seq | random
+let session = null;
+
+function load(){
+  try{ return JSON.parse(localStorage.getItem(KEY)) || fresh(); }catch(e){ return fresh(); }
+}
+function fresh(){ return {attempts:{}, mistakes:{}, mastery:{}}; }
+function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function allQuestions(){
+  const out=[];
+  DATA.chapters.filter(ch=>!ch.excludeFromMixed).forEach(ch => ch.questions.forEach(q => out.push({...q, chapterId:ch.id, chapterTitle:ch.title})));
+  return out;
+}
+function chapterQuestions(id){
+  if(id===0) return allQuestions();
+  const ch = DATA.chapters.find(c=>c.id===id);
+  return ch.questions.map(q=>({...q, chapterId:ch.id, chapterTitle:ch.title}));
+}
+function qid(q){ return q.chapterId+"-"+q.number; }
+function mistakeCount(chId){
+  return Object.keys(store.mistakes).filter(k=>store.mistakes[k] && (chId===undefined || k.startsWith(chId+"-"))).length;
+}
+function fmtAttempt(a){
+  if(!a) return "لم تبدأ بعد";
+  return a.score+" من "+a.total+" ("+Math.round(a.score/a.total*100)+"٪)";
+}
+function masteryText(id){
+  const m = store.mastery[id];
+  if(!m || !m.runs) return "لم تجربه بعد";
+  if(m.mastered) return "أتقنته ✓ (أطول سلسلة "+m.bestStreak+")";
+  return "أطول سلسلة "+m.bestStreak+" · مرات الإعادة "+(m.restarts||0);
+}
+
+function renderHome(){
+  session=null;
+  const app=document.getElementById("app");
+  let h = "";
+  h += `<p><a href="index.html" style="color:var(--blue);text-decoration:none;font-weight:700">‹ كل المواد</a></p><h1>${DATA.emoji} تدريب ${DATA.subject}</h1><p class="sub">${DATA.subtitle}</p>`;
+  h += `<div class="seg">
+    <button class="${mode==="training"?"on":""}" onclick="setMode('training')">تدريب</button>
+    <button class="${mode==="exam"?"on":""}" onclick="setMode('exam')">اختبار</button>
+    <button class="${mode==="mastery"?"on":""}" onclick="setMode('mastery')">وضع الإتقان</button></div>`;
+  if(mode==="mastery"){
+    h += `<div class="card">في وضع الإتقان تبدأ من السؤال الأول بالترتيب، وكل إجابة صح تنقلك للي بعده. أول غلطة ترجعك تعيد الباب من جديد عشان تترسخ المعلومة.</div>`;
+  }else{
+    h += `<div class="seg">
+      <button class="${order==="seq"?"on":""}" onclick="setOrder('seq')">الأسئلة بالترتيب</button>
+      <button class="${order==="random"?"on":""}" onclick="setOrder('random')">الأسئلة عشوائيًا</button></div>`;
+  }
+  h += `<div class="big mixed" onclick="startSession(0)"><h2>تدريب مختلط</h2><p>كل ${DATA.unitWord==="الباب"?"الأبواب":"الوحدات"} معًا · ${allQuestions().length} سؤالًا</p></div>`;
+  const mc = mistakeCount();
+  if(mc>0){
+    h += `<div class="big mistakes" onclick="startMistakes()"><h2>مراجعة أخطائي</h2><p>${mc} أسئلة أخطأت فيها — أجبها صح وتختفي من القائمة</p></div>`;
+  }
+  h += `<h2>${DATA.unitWord==="الباب"?"الأبواب":"الوحدات والأقسام"}</h2>`;
+  DATA.chapters.forEach(ch=>{
+    const a=store.attempts[ch.id];
+    const best=a&&a.best, last=a&&a.last;
+    const pct=best?Math.round(best.score/best.total*100):0;
+    h += `<div class="card chapter">
+      <h3>${esc(ch.label)}</h3>
+      <h2>${esc(ch.title)}</h2>
+      <div class="count">${ch.questions.length} سؤالًا</div>
+      <div class="stats">
+        <span class="k">أفضل نتيجة</span><span class="v">${fmtAttempt(best)}</span>
+        <span class="k">آخر محاولة</span><span class="v">${fmtAttempt(last)}</span>
+        <span class="k">وضع الإتقان</span><span class="v">${masteryText(ch.id)}</span>
+        <span class="k">أخطاء حالية</span><span class="v red">${mistakeCount(ch.id)}</span>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      ${ch.videoUrl?`<a class="videobtn" href="${ch.videoUrl}" target="_blank" rel="noopener">${ch.videoLabel}</a>`:""}
+      <button class="btn" onclick="startSession(${ch.id})">${best?"تدرّب مرة ثانية":"ابدأ التدريب"}</button>
+    </div>`;
+  });
+  h += `<footer>بالتوفيق يا بطل 💪<br>
+    <button class="smallbtn" style="margin-top:10px" onclick="confirmReset()">تصفير تقدمي على هذا الجهاز</button>
+    <div id="resetConfirm"></div></footer>`;
+  app.innerHTML=h;
+  window.scrollTo(0,0);
+}
+function setMode(m){ mode=m; renderHome(); }
+function setOrder(o){ order=o; renderHome(); }
+function confirmReset(){
+  document.getElementById("resetConfirm").innerHTML =
+    `<p style="margin-top:12px">بيتمسح تقدمك ونتائجك وأخطاؤك من هذا الجهاز فقط. متأكد؟</p>
+     <div class="row"><button class="btn danger" onclick="doReset()">نعم، ابدأ من الصفر</button>
+     <button class="btn ghost" onclick="renderHome()">إلغاء</button></div>`;
+}
+function doReset(){ store=fresh(); save(); renderHome(); }
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function startSession(chId){
+  let qs=chapterQuestions(chId);
+  if(mode!=="mastery" && order==="random") qs=shuffle([...qs]);
+  session={chId, title: chId===0?"تدريب مختلط":DATA.chapters.find(c=>c.id===chId).title,
+    questions:qs, idx:0, answers:[], streak:0, mistakesRound:false};
+  if(mode==="mastery"){
+    const m=store.mastery[chId]||{bestStreak:0,restarts:0,runs:0,mastered:false};
+    m.runs=(m.runs||0)+1; store.mastery[chId]=m; save();
+  }
+  renderQuestion();
+}
+function startMistakes(){
+  const qs=allQuestions().filter(q=>store.mistakes[qid(q)]);
+  if(!qs.length){ renderHome(); return; }
+  session={chId:-1,title:"مراجعة أخطائي",questions:qs,idx:0,answers:[],streak:0,mistakesRound:true};
+  renderQuestion();
+}
+function restartSession(){
+  if(!session) return;
+  if(session.mistakesRound){ startMistakes(); return; }
+  if(mode==="mastery"){
+    const m=store.mastery[session.chId]||{bestStreak:0,restarts:0,runs:0};
+    m.restarts=(m.restarts||0)+1; m.runs=(m.runs||0)+1; store.mastery[session.chId]=m; save();
+    session.idx=0; session.answers=[]; session.streak=0; renderQuestion();
+  }else{
+    startSession(session.chId);
+  }
+}
+function renderQuestion(){
+  const s=session, q=s.questions[s.idx];
+  const app=document.getElementById("app");
+  let h=`<div class="topbar"><button class="smallbtn" onclick="renderHome()">‹ خروج</button>
+    <span class="title">${esc(s.title)}</span>
+    <button class="smallbtn" onclick="restartSession()">إعادة من البداية</button></div>`;
+  h+=`<div>سؤال ${s.idx+1} من ${s.questions.length}${mode==="mastery"&&!s.mistakesRound?` · <span class="streak">صح ×${s.streak}</span>`:""}</div>`;
+  h+=`<div class="bar"><i style="width:${s.idx/s.questions.length*100}%"></i></div>`;
+  if(q.extraImage) h+=`<img class="extra" src="${IMAGES[q.extraImage]}" alt="الرسم البياني">`;
+  const chObj=DATA.chapters.find(c=>c.id===s.chId);
+  if(chObj && chObj.videoUrl) h+=`<a class="videobtn" href="${chObj.videoUrl}" target="_blank" rel="noopener">${chObj.videoLabel}</a>`;
+  if(q.image) h+=`<img class="qimg" src="${IMAGES[q.image]}" alt="سؤال ${q.number}" onclick="openZoom(this.src)">`;
+  if(q.text) h+=`<div class="qtext">${esc(q.text)}</div>`;
+  h+=`<div class="answers${q.options?" text":""}">${["A","B","C","D"].map((L,i)=>`<button id="ans-${L}" onclick="answer('${L}')">${q.options?`<b>${L}</b> &nbsp;${esc(q.options[i])}`:L}</button>`).join("")}</div>`;
+  h+=`<div id="fb"></div>`;
+  app.innerHTML=h;
+  window.scrollTo(0,0);
+}
+function answer(L){
+  const s=session, q=s.questions[s.idx];
+  const correct = L===q.answer;
+  s.answers.push({q, chosen:L, correct});
+  if(correct){ delete store.mistakes[qid(q)]; } else { store.mistakes[qid(q)]=true; }
+  save();
+  ["A","B","C","D"].forEach(x=>{ document.getElementById("ans-"+x).disabled=true; });
+  const fb=document.getElementById("fb");
+  const isLast = s.idx===s.questions.length-1;
+  if(mode==="exam" && !s.mistakesRound){
+    fb.innerHTML=`<button class="btn" style="margin-top:16px" onclick="next()">${isLast?"إنهاء وعرض النتيجة":"التالي"}</button>`;
+    return;
+  }
+  document.getElementById("ans-"+q.answer).classList.add("correct");
+  if(!correct) document.getElementById("ans-"+L).classList.add("wrong");
+  if(mode==="mastery" && !s.mistakesRound){
+    if(correct){
+      s.streak++;
+      const m=store.mastery[s.chId]; if(m && s.streak>m.bestStreak){ m.bestStreak=s.streak; save(); }
+      fb.innerHTML=`<div class="feedback ok">أحسنت ✓ صح ×${s.streak}${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>
+        <button class="btn" style="margin-top:12px" onclick="next()">${isLast?"إنهاء":"التالي"}</button>`;
+    }else{
+      fb.innerHTML=`<div class="feedback bad">غلطت في السؤال ${s.idx+1} — الإجابة الصحيحة ${q.answer}. نرجع من البداية عشان تترسخ.${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>
+        <button class="btn warn" style="margin-top:12px" onclick="restartSession()">إعادة الباب من جديد</button>
+        <button class="btn ghost" style="margin-top:10px" onclick="renderHome()">خروج</button>`;
+    }
+    return;
+  }
+  fb.innerHTML=`<div class="feedback ${correct?"ok":"bad"}">${correct?"أحسنت ✓ إجابة صحيحة":"خطأ ✗ الإجابة الصحيحة "+q.answer}${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>
+    <button class="btn" style="margin-top:12px" onclick="next()">${isLast?"عرض النتيجة":"التالي"}</button>`;
+}
+function next(){
+  const s=session;
+  if(s.idx < s.questions.length-1){ s.idx++; renderQuestion(); }
+  else finish();
+}
+function finish(){
+  const s=session;
+  const score=s.answers.filter(a=>a.correct).length;
+  const total=s.questions.length;
+  let masteredNow=false;
+  if(!s.mistakesRound && s.chId>=0){
+    const a=store.attempts[s.chId]||{};
+    a.last={score,total};
+    if(!a.best || score/a.total > a.best.score/a.best.total) a.best={score,total};
+    store.attempts[s.chId]=a;
+    if(mode==="mastery" && score===total){
+      const m=store.mastery[s.chId]||{bestStreak:0,restarts:0,runs:1};
+      m.mastered=true; m.bestStreak=total; store.mastery[s.chId]=m; masteredNow=true;
+    }
+    save();
+  }
+  const wrong=s.answers.filter(a=>!a.correct);
+  let h=`<div class="card center">`;
+  if(masteredNow) h+=`<h1>🏆 أتقنت الباب!</h1><p class="sub">خلصته كاملًا دون أي غلطة.</p>`;
+  else h+=`<h1>نتيجتك</h1>`;
+  h+=`<div class="result-score">${score} من ${total}</div>
+      <p class="sub">${Math.round(score/total*100)}٪ — ${esc(s.title)}</p></div>`;
+  if(wrong.length){
+    h+=`<div class="card"><h2>أسئلة أخطأت فيها (${wrong.length})</h2>`;
+    wrong.forEach(a=>{
+      h+=`<div class="mistake-item"><p>إجابتك <b class="red">${a.chosen}</b> · الصحيحة <b class="green">${a.q.answer}</b>${a.q.note?`<br><span class="sub">${esc(a.q.note)}</span>`:""}</p>
+          ${a.q.image?`<img src="${IMAGES[a.q.image]}" alt="سؤال">`:`<div class="qtext">${esc(a.q.text)}</div>`}</div>`;
+    });
+    h+=`</div><button class="btn warn" onclick="startMistakes()">تدرّب على أخطائي فقط</button><div style="height:10px"></div>`;
+  }
+  h+=`<button class="btn" onclick="${s.mistakesRound?"startMistakes()":"startSession("+s.chId+")"}">إعادة مرة ثانية</button>
+      <div style="height:10px"></div>
+      <button class="btn ghost" onclick="renderHome()">الرجوع للقائمة</button>`;
+  document.getElementById("app").innerHTML=h;
+  window.scrollTo(0,0);
+}
+function openZoom(src){ document.getElementById("zoomImg").src=src; document.getElementById("zoom").classList.remove("hidden"); }
+function closeZoom(){ document.getElementById("zoom").classList.add("hidden"); }
+renderHome();
+</script>
+</body>
+</html>
