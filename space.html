@@ -108,6 +108,7 @@ details.plan{box-shadow:0 10px 28px rgba(0,0,0,.3)}
 .modal p{line-height:1.9;font-size:17px;margin:12px 0 20px}
 .modal button{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:0;border-radius:999px;padding:13px 44px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 10px 24px rgba(34,197,94,.4)}
 .sumcard summary{cursor:pointer;font-size:19px;font-weight:900;display:flex;justify-content:space-between;align-items:center;list-style:none;padding:4px 0}.sumcard summary::-webkit-details-marker{display:none}.sumcard .chev{color:var(--blue);font-size:22px}.sumcard[open] .chev{transform:rotate(180deg)}
+.chbadge{display:inline-block;background:linear-gradient(135deg,#4f9cf9,#7c3aed);color:#fff;font-size:13px;font-weight:800;padding:4px 14px;border-radius:999px;margin-bottom:10px;box-shadow:0 6px 16px rgba(79,156,249,.35)}
 </style>
 </head>
 <body>
@@ -242,6 +243,12 @@ function restartSession(){
     startSession(session.chId);
   }
 }
+function qHtml(q){
+  let text=q.text||"", badge="";
+  const m=text.match(/^((?:الباب|الفصل|الوحدة) [^—]{2,60}?) — (.*)$/s);
+  if(m){ badge=`<div><span class="chbadge">${esc(m[1])}</span></div>`; text=m[2]; }
+  return badge+`<div class="qtext" ${q.rtl?'style="direction:rtl;text-align:right"':""}>${esc(text)}</div>`;
+}
 function renderQuestion(){
   const s=session, q=s.questions[s.idx];
   const app=document.getElementById("app");
@@ -254,7 +261,7 @@ function renderQuestion(){
   const chObj=DATA.chapters.find(c=>c.id===s.chId);
   if(chObj && chObj.videoEmbed) h+=`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو شرح الباب</summary><iframe class="yt" loading="lazy" src="https://www.youtube.com/embed/${chObj.videoEmbed}" title="فيديو شرح الباب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></details>`; else if(chObj && chObj.videoFile) h+=`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو الشرح</summary><video class="vid" controls preload="none" src="${chObj.videoFile}"></video></details>`; else if(chObj && chObj.videoUrl) h+=`<a class="videobtn" href="${chObj.videoUrl}" target="_blank" rel="noopener">${chObj.videoLabel}</a>`;
   if(q.image) h+=`<img class="qimg" src="${IMAGES[q.image]}" alt="سؤال ${q.number}" onclick="openZoom(this.src)">`;
-  if(q.text) h+=`<div class="qtext" ${q.rtl?'style="direction:rtl;text-align:right"':""}>${esc(q.text)}</div>`;
+  if(q.text) h+=qHtml(q);
   h+=`<div class="answers${q.options?" text":""}">${["A","B","C","D"].map((L,i)=>`<button id="ans-${L}" onclick="answer('${L}')">${q.options?`<b>${L}</b> &nbsp;${esc(q.options[i])}`:L}</button>`).join("")}</div>`;
   h+=`<div id="fb"></div>`;
   app.innerHTML=h;
@@ -323,7 +330,7 @@ function finish(){
     h+=`<div class="card"><h2>أسئلة أخطأت فيها (${wrong.length})</h2>`;
     wrong.forEach(a=>{
       h+=`<div class="mistake-item"><p>إجابتك <b class="red">${a.chosen}</b> · الصحيحة <b class="green">${a.q.answer}</b>${a.q.note?`<br><span class="sub">${esc(a.q.note)}</span>`:""}</p>
-          ${a.q.image?`<img src="${IMAGES[a.q.image]}" alt="سؤال">`:`<div class="qtext" ${a.q.rtl?'style="direction:rtl;text-align:right"':""}>${esc(a.q.text)}</div>`}</div>`;
+          ${a.q.image?`<img src="${IMAGES[a.q.image]}" alt="سؤال">`:qHtml(a.q)}</div>`;
     });
     h+=`</div><button class="btn warn" onclick="startMistakes()">تدرّب على أخطائي فقط</button><div style="height:10px"></div>`;
   }
