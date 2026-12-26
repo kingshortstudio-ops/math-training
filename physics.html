@@ -282,7 +282,7 @@ function renderQuestion(){
   if(q.image) h+=`<img class="qimg" src="${IMAGES[q.image]}" alt="سؤال ${q.number}" onclick="openZoom(this.src)">`;
   if(q.text) h+=qHtml(q);
   h+=`<div class="answers${q.options?" text":""}">${["A","B","C","D"].map((L,i)=>`<button id="ans-${L}" onclick="answer('${L}')">${q.options?`<b>${L}</b> &nbsp;${esc(q.options[i])}`:L}</button>`).join("")}</div>`;
-  h+=`<div id="fb"></div>`;
+  h+=`<div id="fb"></div><p class="sub" style="margin-top:14px">⌨️ من الكيبورد: 1-4 أو A-D للاختيار، وEnter للي بعده</p>`;
   app.innerHTML=h;
   window.scrollTo(0,0);
 }
@@ -368,7 +368,16 @@ function finish(){
 }
 function openZoom(src){ document.getElementById("zoomImg").src=src; document.getElementById("zoom").classList.remove("hidden"); }
 function closeZoom(){ document.getElementById("zoom").classList.add("hidden"); }
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeZoom(); });
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ closeZoom(); return; }
+  if(e.target && (e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")) return;
+  const modal=document.getElementById("startModal");
+  if(modal){ if(e.key==="Enter"){ e.preventDefault(); modal.querySelector("#startGo").click(); } return; }
+  if(!session) return;
+  const map={"1":"A","2":"B","3":"C","4":"D","a":"A","b":"B","c":"C","d":"D","A":"A","B":"B","C":"C","D":"D"};
+  if(map[e.key]){ const b=document.getElementById("ans-"+map[e.key]); if(b && !b.disabled){ e.preventDefault(); answer(map[e.key]); } }
+  else if(e.key==="Enter"){ const fb=document.getElementById("fb"); const btn=fb?fb.querySelector("button.btn"):null; if(btn){ e.preventDefault(); btn.click(); } }
+});
 let flash={list:[],i:0,revealed:false};
 function flashKnown(){try{return new Set(JSON.parse(localStorage.getItem(KEY+"Flash")||"[]"))}catch(e){return new Set()}}
 function saveFlashKnown(set){localStorage.setItem(KEY+"Flash",JSON.stringify([...set]))}
