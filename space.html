@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تدريب علوم الأرض والفضاء — ثالث ثانوي</title>
+<style>
+:root{--bg:#0d1526;--card:#16213a;--card2:#1b2a4a;--text:#eef2fb;--muted:#9fb0cf;--blue:#4f9cf9;--blue2:#2f7de1;--green:#2fbf71;--red:#e5534b;--amber:#f5a623;--border:#26365c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:26px;margin:14px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin:0 0 14px}
+.newcard{background:#3a2c10;border-color:#7a5c17}
+.newcard h2{margin:0 0 6px;font-size:19px;color:#ffd27a}
+.newcard p{margin:0 0 12px;color:#f3e2b8;line-height:1.7}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:14px}
+.btn{display:block;width:100%;padding:15px;font-size:18px;font-weight:700;background:var(--blue);color:#fff}
+.btn:active{background:var(--blue2)}
+.btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.btn.warn{background:#8a6414}
+.btn.danger{background:#7c2d28}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.seg{display:flex;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:5px;gap:5px;margin-bottom:12px}
+.seg button{flex:1;padding:12px 4px;font-size:16px;font-weight:700;background:transparent;color:var(--muted);border-radius:12px}
+.seg button.on{background:#eef2fb;color:#12203f}
+.big{border-radius:18px;padding:18px;margin-bottom:14px;cursor:pointer;border:1px solid var(--border)}
+.big h2{margin:0 0 4px;font-size:23px}
+.big p{margin:0;opacity:.9}
+.mixed{background:linear-gradient(135deg,#3d8bfd,#2f6fd6);color:#fff}
+.mistakes{background:#3d1a1a;color:#ffb4ae}
+.chapter h3{margin:0;color:var(--blue);font-size:15px}
+.chapter h2{margin:2px 0;font-size:23px}
+.chapter .count{color:var(--muted);margin-bottom:12px}
+.stats{display:grid;grid-template-columns:1fr auto;gap:6px 14px;margin-bottom:14px}
+.stats .k{color:var(--muted)}
+.stats .v{text-align:left;font-weight:700}
+.red{color:#ff8a83}.green{color:#5eeaa0}
+.bar{height:9px;background:#0a1120;border-radius:99px;overflow:hidden;margin:10px 0 14px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.qimg{width:100%;border-radius:14px;background:#fff;display:block;cursor:zoom-in}
+.extra{width:auto;max-width:100%;max-height:300px;margin:0 auto 12px;display:block;border-radius:18px;background:#fff;cursor:zoom-in;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.answers button{padding:20px;font-size:26px;font-weight:800;background:var(--card2);color:var(--text);border:2px solid var(--border)}
+.answers button.correct{background:#14532d;border-color:var(--green);color:#bbf7d0}
+.answers button.wrong{background:#5b1d1d;border-color:var(--red);color:#fecaca}
+.answers button:disabled{opacity:.85;cursor:default}
+.feedback{margin-top:16px;padding:14px;border-radius:14px;font-size:18px;font-weight:700;line-height:1.7}
+.feedback.ok{background:#123524;color:#8ff0b6}
+.feedback.bad{background:#3d1a1a;color:#ffb4ae}
+.feedback .note{display:block;font-size:15px;font-weight:400;margin-top:6px}
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.topbar .title{font-weight:800;font-size:18px;flex:1}
+.smallbtn{padding:10px 14px;background:var(--card2);color:var(--text);border:1px solid var(--border);font-weight:700}
+.streak{font-size:19px;font-weight:800;color:#ffd27a}
+.hidden{display:none!important}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;overflow:auto;padding:16px}
+.zoom img{width:180%;max-width:none;background:#fff;border-radius:12px}
+.zoom .close{position:sticky;top:0;margin-bottom:10px}
+.result-score{font-size:44px;font-weight:900;text-align:center;margin:8px 0}
+.center{text-align:center}
+.mistake-item{border-top:1px solid var(--border);padding:14px 0}
+.mistake-item img{width:100%;border-radius:10px;background:#fff}
+.qtext{font-size:21px;line-height:1.7;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;direction:ltr;text-align:left}
+.answers.text{grid-template-columns:1fr}
+.answers.text button{font-size:17px;text-align:left;direction:ltr;padding:15px 18px;line-height:1.5}
+.answers.text button b{color:var(--blue)}
+.videobtn{display:block;text-align:center;text-decoration:none;padding:13px;font-size:16px;font-weight:700;background:#3a2c10;color:#ffd27a;border:1px solid #7a5c17;border-radius:14px;margin-bottom:12px}
+.flash{background:linear-gradient(135deg,#e8590c,#c2255c);color:#fff;border-radius:20px;padding:22px;margin-bottom:14px;cursor:pointer}
+.flash h2{margin:0 0 4px}.flash p{margin:0;opacity:.92}
+.fcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 20px;text-align:center;margin-bottom:14px;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.fcard .fname{font-size:24px;font-weight:800}
+.fcard .fchap{color:var(--muted)}
+.fcard .fformula{font-size:30px;font-weight:800;direction:ltr;color:#ffd27a}
+.fcard .funit{color:var(--muted);direction:ltr}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{color:var(--muted);text-align:center;font-size:14px;margin-top:22px;line-height:1.8}
+
+/* visual refresh */
+body{background:radial-gradient(900px 500px at 85% -10%,#1d3a6e 0,transparent 60%),radial-gradient(700px 420px at 0% 0%,#3b1d5e 0,transparent 55%),var(--bg)}
+h1{font-size:34px;letter-spacing:-.5px}
+.card,.big{border-radius:22px;box-shadow:0 10px 28px rgba(0,0,0,.35);transition:transform .15s}
+.card{border-top:5px solid var(--blue)}
+.big{border:0}
+.big.mixed{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.big.mistakes{background:linear-gradient(135deg,#8b5cf6,#ec4899)}
+.modes{gap:8px}
+.modes button{border-radius:16px;padding:14px 6px;font-size:17px}
+.modes button.active{background:linear-gradient(135deg,#4f9cf9,#7c3aed);border-color:transparent}
+.btn{border-radius:16px;background:linear-gradient(135deg,#2f9e44,#12b886);font-size:18px;padding:16px}
+.answers button{border-radius:18px;font-size:26px;padding:22px 0;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.answers.text button{font-size:18px}
+.progress{height:14px;border-radius:99px}
+.progress div{background:linear-gradient(90deg,#4f9cf9,#12b886);border-radius:99px}
+.qimg{border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.videobtn{border-radius:16px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;border:0}
+.flash{box-shadow:0 10px 28px rgba(0,0,0,.35)}
+details.plan{box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.answers button.selected{background:linear-gradient(135deg,#4f9cf9,#7c3aed);border-color:#fff;color:#fff;opacity:1;box-shadow:0 0 0 3px rgba(79,156,249,.45)}
+.vid{width:100%;border-radius:18px;margin-bottom:12px;background:#000;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;margin-bottom:12px;background:#000;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.notice{background:linear-gradient(150deg,rgba(245,158,11,.18),rgba(239,68,68,.12));border:1px solid rgba(245,158,11,.45);border-radius:18px;padding:14px 16px;margin:14px 0;line-height:1.8;font-size:15px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
+.modal{background:linear-gradient(160deg,#1c2a47,#121d33);border:1px solid rgba(245,158,11,.55);border-radius:24px;padding:26px 22px;max-width:440px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:pop .25s ease}
+.modal .big{font-size:44px}
+.modal p{line-height:1.9;font-size:17px;margin:12px 0 20px}
+.modal button{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:0;border-radius:999px;padding:13px 44px;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;box-shadow:0 10px 24px rgba(34,197,94,.4)}
+.sumcard summary{cursor:pointer;font-size:19px;font-weight:900;display:flex;justify-content:space-between;align-items:center;list-style:none;padding:4px 0}.sumcard summary::-webkit-details-marker{display:none}.sumcard .chev{color:var(--blue);font-size:22px}.sumcard[open] .chev{transform:rotate(180deg)}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="zoom hidden" id="zoom"><button class="smallbtn close" onclick="closeZoom()">إغلاق ✕</button><img id="zoomImg" alt="السؤال مكبرًا"></div>
+<script>
+const DATA = {"subject": "علوم الأرض والفضاء", "emoji": "🪐", "subtitle": "78 سؤالًا على ستة فصول — أسئلة المراجعة المحددة. تقدمك ينحفظ على جهازك.", "unitWord": "الفصل", "chapters": [{"id": 1, "label": "الفصل الأول", "title": "تطور الكون", "questions": [{"number": 1, "rtl": true, "text": "يعني باستكشاف الفضاء والمهمات الفضائية:", "options": ["علم الفلك", "الفيزياء الفلكية", "علم الكون", "علوم الفضاء"], "answer": "D"}, {"number": 2, "rtl": true, "text": "دراسة نشأة الكون وتطوره:", "options": ["علم الفلك", "الفيزياء الفلكية", "علم الكون", "علوم الفضاء"], "answer": "C"}, {"number": 3, "rtl": true, "text": "العلم المعني بدراسة الأجرام السماوية:", "options": ["علم الفلك", "الفيزياء الفلكية", "علم الكون", "علوم الفضاء"], "answer": "A"}, {"number": 4, "rtl": true, "text": "عبارة عن مجموعات هائلة من النجوم والغاز والغبار المرتبطة ببعضها بفعل الجاذبية:", "options": ["المجرات", "السحب", "الكواكب", "النجوم"], "answer": "A"}, {"number": 5, "rtl": true, "text": "عبارة عن جرم غازي متألق تتولد الطاقة في باطنه بواسطة تفاعالت الاندماج النووي:", "options": ["المجرة", "السحابة", "الكوكب", "النجم"], "answer": "D"}, {"number": 6, "rtl": true, "text": "كرة ضخمة مضيئة من الغاز تتكون في معظمها من الهيدروجين والهيليوم:", "options": ["النجم", "السديم", "الكوكب", "المجرة"], "answer": "A"}, {"number": 7, "rtl": true, "text": "سحب تتكون من جزيئات الهيدروجين والهيليوم:", "options": ["السحب الذرية", "السحب المتأينة", "السحب الجزيئية", "السحب الغبارية"], "answer": "C"}, {"number": 8, "rtl": true, "text": "جسم ذو كثافة هائلة وجاذبية قوية جدًا وال يمكن للمادة أو الإشعاع الهروب منه:", "options": ["الأقزام البيضاء", "العمالقة الحمراء", "الثقب الأسود", "القزم الأسود"], "answer": "C"}, {"number": 9, "rtl": true, "text": "أي النجوم هي الأسخن؟", "options": ["النجوم الصفراء", "النجوم الزرقاء", "النجوم الحمراء", "النجوم البرتقالية"], "answer": "B"}, {"number": 10, "rtl": true, "text": "ما أنواع المجرات الثالثة؟", "options": ["حلزوني،بيضاوية،دائرية", "حلزوني،بيضاوية،وغير منتظم", "دائرية،بيضاوية،وغير المنتظم", "كروية،منتظمة،حلزوني"], "answer": "B"}]}, {"id": 2, "label": "الفصل الثاني", "title": "الميكانيكا السماوية", "questions": [{"number": 1, "rtl": true, "text": "هي أنظمة مصممة ومبنية للعمل في الفضاء تختلف أنواعها باختالف مهامها:", "options": ["المركبات الفضائية", "الأقمار الصناعية", "محطات الفضاء", "محطات الفضاء"], "answer": "A"}, {"number": 2, "rtl": true, "text": "هي مركبات صممت لتدور في مدارات حول الجرم السماوي ولها عدة وظائف بحسب مداراتها:", "options": ["المركبات الفضائية", "الأقمار الصناعية", "محطات الفضاء", "محطات الفضاء"], "answer": "B"}, {"number": 3, "rtl": true, "text": "مدار دائري يقع مباشرة فوق خط الاستواء على ارتفاع 35786 كيلو من سطح الأرض، يتحرك في اتجاه دوران الأرض بنفس سرعة دورانها، هو المدار الأرضي:", "options": ["المنخفض", "المتوسط", "الثابت", "القطبي الأرضي"], "answer": "C"}, {"number": 4, "rtl": true, "text": "أقمار التنبؤ بالطقس والعواصف وحرائق الغابات والفيضانات تقع في المدار:", "options": ["المنخفض", "المتوسط", "الثابت", "القطبي الأرضي"], "answer": "D"}, {"number": 5, "rtl": true, "text": "تدور محطات الفضاء حول الأرض في المدار الأرضي:", "options": ["المنخفض", "المتوسط", "الثابت", "القطبي الأرضي"], "answer": "A"}, {"number": 6, "rtl": true, "text": "هناك محطتان فضائيتان إلجراء التجارب والاختبارات والأبحاث،هي:", "options": ["الدولية والصينية", "الأمريكية والروسية", "العربية والإنجليزية", "العربية والأوربية"], "answer": "A"}, {"number": 7, "rtl": true, "text": "تعاونت مدينة الملك عبد العزيز للعلوم والتقنية مع إدارة الفضاء الوطنية الصينية في مهمة:", "options": ["تشانج ليونار", "ديسكفري ج", "ارتميس", "ستاردست"], "answer": "A"}, {"number": 8, "rtl": true, "text": "لاستقبال البث التلفزيوني فإننا نحتاج إلى قمر صناعي:", "options": ["ثابت المدار للأرض", "منخفض المدار", "متوسط المدار", "قطبي المدار"], "answer": "A"}, {"number": 9, "rtl": true, "text": "يمكن تطبيق قانون العام للجاذبية بين:", "options": ["الكواكب فقط", "أي جسمين", "الكواكب وأقمارها", "الأقمار الصناعية والأرض"], "answer": "B"}]}, {"id": 3, "label": "الفصل الثالث", "title": "المعادن", "questions": [{"number": 1, "rtl": true, "text": "مادة طبيعية صلبة غير عضوية لها مكونات كيميائية معينة وبناء بلوري محدد:", "options": ["السكر", "البلورة", "المعدن", "الألماس الصناعي"], "answer": "C"}, {"number": 2, "rtl": true, "text": "جسم صلب تترتب فيه الذرات بنمط متكرر:", "options": ["السكر", "البلورة", "المعدن", "الألماس الصناعي"], "answer": "B"}, {"number": 3, "rtl": true, "text": "مقياس قابلية المعدن للخدش:", "options": ["القساوة", "المخدش", "اللون", "البريق"], "answer": "A"}, {"number": 4, "rtl": true, "text": "الكيفية التي يعكس بها المعدن الضوء الساقط على سطحه:", "options": ["القساوة", "المخدش", "اللون", "البريق"], "answer": "D"}, {"number": 5, "rtl": true, "text": "المادة المصهورة التي تتكون وتتجمع تحت سطح الأرض:", "options": ["الالبة", "الصهارة", "البركان", "الماء"], "answer": "B"}, {"number": 6, "rtl": true, "text": "يسمى المعدن الذي ينقسم بسهولة وبشكل متساوٍ في اتجاه واحد أو أكثر له:", "options": ["انكسار", "انفصام", "حطام", "جميع ما سبق"], "answer": "B"}, {"number": 7, "rtl": true, "text": "لون مسحوق المعدن هو:", "options": ["القساوة", "المخدش", "اللون", "البريق"], "answer": "B"}, {"number": 8, "rtl": true, "text": "مقياس الكثافة الأكثر استخدامًا من الجيولوجي:", "options": ["المخدش", "القساوة", "اللون", "الوزن النوعي"], "answer": "D"}, {"number": 9, "rtl": true, "text": "هو ملمس المعدن:", "options": ["النسيج", "القساوة", "اللون", "البريق"], "answer": "A"}, {"number": 10, "rtl": true, "text": "معادن ثمينة ونادرة وجميلة فضلًا عن قساوتها ومقاومتها للخدش:", "options": ["الألماس الصناعي", "الأحجار الكريمة", "اللؤلؤ", "الأسمنت"], "answer": "B"}, {"number": 11, "rtl": true, "text": "الحديد مصدره خام يسمى:", "options": ["الهيماتيت", "البوكسيت", "الألمنيت", "غير ذلك"], "answer": "A"}, {"number": 12, "rtl": true, "text": "الألومنيوم مصدره خام يسمى:", "options": ["الهيماتيت", "البوكسيت", "الألمنيت", "غير ذلك"], "answer": "B"}, {"number": 13, "rtl": true, "text": "من مناجم الخامات الاقتصادية في المملكة العربية السعودية:", "options": ["مهد الذهب", "الصخيبرات", "الحجار", "جميع ما سبق"], "answer": "D"}, {"number": 14, "rtl": true, "text": "من مجموعات المعادن مجموعة الفوسفات،ومن الأمثلة عليها معدن:", "options": ["الأباتيت", "الهيماتيت", "الكالسيت", "الجبس"], "answer": "A"}, {"number": 15, "rtl": true, "text": "ما الخاصية التي تؤدي إلى تكسر معدن الجالينا إلى مكعبات صغيرة:", "options": ["الكثافة", "القساوة", "البناء البلوري", "البريق"], "answer": "C"}, {"number": 16, "rtl": true, "text": "ما الخاصية المستعملة في تصنيف المعادن إلى مجموعات منفردة:", "options": ["البناء الذري الداخلي", "أهرامات السيليكا", "المكونات الكيميائية", "الكثافة والقساوة"], "answer": "C"}, {"number": 17, "rtl": true, "text": "أي المعادن الآتية ال يمكن تحديد مخدشه باستعمال صفيحة البورسالن:", "options": ["الهيماتيت", "الفلسبار", "الذهب", "الماجنيتيت"], "answer": "B"}, {"number": 18, "rtl": true, "text": "أي العناصر الآتية أكثر شيوعًا في القشرة الأرضية:", "options": ["الصوديوم", "الحديد", "السيليكون", "الكربون"], "answer": "C"}, {"number": 19, "rtl": true, "text": "المعدن السائد في الحجر الجيري هو الكالسيت فإلى أي مجموعة معدنية ينتمي:", "options": ["الأكاسيد", "الكربونات", "الكبريتات", "السيليكات"], "answer": "B"}, {"number": 20, "rtl": true, "text": "ما الخاصية التي تصف المصطلحات الآتية:باهت،حريري،شمعي،لؤلؤي،أرضي:", "options": ["البريق", "المخدش", "اللون", "الانفصام"], "answer": "A"}, {"number": 21, "rtl": true, "text": "ماذا يتطلب المعدن لكي يعتبر خامًا:", "options": ["أن يكون شائعًا", "أال يسبب إنتاجه تلوثًا", "أن يوجد بصورة تلقائية", "أن يحقق ربحًا"], "answer": "D"}, {"number": 22, "rtl": true, "text": "أي العناصر الآتية ترتيبه الثاني من حيث وفرته في القشرة الأرضية:", "options": ["النيتروجين", "السيليكون", "الأكسجين", "الكربون"], "answer": "B"}, {"number": 23, "rtl": true, "text": "أي الخصائص الآتية أكثر مصداقية لتعرف المعادن:", "options": ["اللون", "المخدش", "القساوة", "البريق"], "answer": "C"}, {"number": 24, "rtl": true, "text": "التخطيط الجيد إلجراء تجربة ال يشترط بالضرورة وجود واحد من العناصر الآتية:", "options": ["التقنية", "تحديد المتغيرات", "صياغة الفرضيات", "جمع البيانات"], "answer": "A"}]}, {"id": 4, "label": "الفصل الرابع", "title": "الصخور", "questions": [{"number": 1, "rtl": true, "text": "صهارة تتدفق على سطح الأرض:", "options": ["الالبة", "الصهارة", "البركان", "الماء"], "answer": "A"}, {"number": 2, "rtl": true, "text": "عملية انصهار بعض المعادن عند درجات حرارة منخفضة مع بقاء معادن أخرى صلبة:", "options": ["الانصهار الكلي", "الانصهار الجزئي", "التبلور الكلي", "التبلور الجزئي"], "answer": "B"}, {"number": 3, "rtl": true, "text": "عمليات فيزيائية وكيميائية تؤدي إلى تماسك الرسوبيات وتكون صخر رسوبي:", "options": ["التراص", "السمنتة", "التصّخر", "التطبق"], "answer": "C"}, {"number": 4, "rtl": true, "text": "ما أول المعادن التي تتكون عندما تبرد الصهارة؟", "options": ["الكوارتز", "المايكا", "الفلسبار البوتاسي", "الأوليفين"], "answer": "D"}, {"number": 5, "rtl": true, "text": "أي أنواع الصهارة تحتوي كمية أكبر من السيليكا؟", "options": ["البازلتية", "الأنديزيتية", "الريواليتية", "البيردويتية"], "answer": "C"}, {"number": 6, "rtl": true, "text": "أي العوامل الآتية ال يؤثر في تكون الصهارة؟", "options": ["الحجم", "درجة الحرارة", "الضغط", "المكونات المعدنية"], "answer": "A"}, {"number": 7, "rtl": true, "text": "أي أنواع الصخور فوق القاعدية تحتوي أحيانًا على الألماس؟", "options": ["البيجماتيت", "الكمبرليت", "الجرانيت", "الريواليت"], "answer": "B"}, {"number": 8, "rtl": true, "text": "ما المصطلح الذي يصف الصخور النارية التي تتبلور داخل الأرض؟", "options": ["الالبة", "الصهارة", "الجوفية", "السطحية"], "answer": "C"}, {"number": 9, "rtl": true, "text": "ما الراسب الفتاتي الذي حجم حبيباته أصغر فيما يأتي؟", "options": ["الرمل", "الطين", "الحصى", "حجر الطمي"], "answer": "B"}, {"number": 10, "rtl": true, "text": "ما الصخر الفتاتي الخشن الحبيبات الذي يحوي قطعًا مدببة؟", "options": ["الحجر الجيري", "الحجر الرملي", "الكونجلوميرات", "البريشيا"], "answer": "D"}, {"number": 11, "rtl": true, "text": "أي مما يأتي ليس من عوامل التحول؟", "options": ["التصخر", "الحرارة", "المحاليل الحرارية المائية", "الضغط"], "answer": "A"}, {"number": 12, "rtl": true, "text": "أي مما يأتي تتوقع أن تكون مساميته أكبر؟", "options": ["الحجر الرملي", "الحجر الجيري", "النايس", "الكوارتزيت"], "answer": "A"}, {"number": 13, "rtl": true, "text": "أي العمليات مسؤولة عن إذابة ونقل المواد من مكان إلى آخر؟", "options": ["التجوية", "الترسيب", "التعرية", "السمنتة"], "answer": "C"}, {"number": 14, "rtl": true, "text": "أي الخصائص الآتية ال تستعمل في تعرف المعادن؟", "options": ["القساوة", "اللون", "الكثافة", "الحجم"], "answer": "D"}, {"number": 15, "rtl": true, "text": "ما الاسم الشائع لـ NaCl؟", "options": ["ملح الطعام", "سكر", "ماء", "كلور طبيعي"], "answer": "A"}]}, {"id": 5, "label": "الفصل الخامس", "title": "الصفائح الأرضية وآثارها", "questions": [{"number": 1, "rtl": true, "text": "أول من اقترح فكرة حركة القارات العالم الألماني:", "options": ["ابراهام أورتيليوس", "ألفريد فاجنر", "رسامي الخرائط", "تشارلز رختر"], "answer": "B"}, {"number": 2, "rtl": true, "text": "كانت القارات مجتمعة معًا في قارة واحدة ضخمة هي أم القارات وهي تسمى:", "options": ["لوراسيا", "جندوانا", "بانجيا", "أ+ب صحيحتان"], "answer": "C"}, {"number": 3, "rtl": true, "text": "جهاز قياس المغناطيسية يستعمل لدراسة:", "options": ["قوة الزلازل", "مكونات الصخور", "صالبة الصخور", "قاع المحيط"], "answer": "D"}, {"number": 4, "rtl": true, "text": "عندما تبدأ القشرة القارية في الانفصال إلى أجزاء طولية تتشكل:", "options": ["الزلازل", "البراكين", "حفرة الانهدام", "الفيضانات"], "answer": "C"}, {"number": 5, "rtl": true, "text": "عندما تصطدم صفيحتان معًا فإن الصفيحة الأكبر كثافة تغوص تحت الأقل كثافة،وتسمى هذه العملية:", "options": ["الانغماس", "الجمع", "الطرح", "الانصهار الجزئي"], "answer": "C"}, {"number": 6, "rtl": true, "text": "ما عمر القشرة المحيطية عمومًا؟", "options": ["لها عمر القشرة القارية نفسه", "أحدث من القشرة القارية", "أقدم من القشرة القارية", "لم يحدد العلم عمرها"], "answer": "B"}, {"number": 7, "rtl": true, "text": "ما المنطقة التي يحيط بها حزام النار الكبير؟", "options": ["المحيط الأطلسي", "قارة أمريكا الشمالية", "البحر المتوسط", "المحيط الهادي"], "answer": "D"}, {"number": 8, "rtl": true, "text": "ما اسم العملية التي ُتطلق على إنتاج قاع محيط جديد باستمرار؟", "options": ["انجراف القارات", "البقع الساخنة", "توسع قاع المحيط", "الطرح"], "answer": "C"}]}, {"id": 6, "label": "الفصل السادس", "title": "البراكين والزلازل", "questions": [{"number": 1, "rtl": true, "text": "جميع العمليات المصاحبة لخروج الصهارة والسوائل الساخنة والغازات من سطح الأرض:", "options": ["الالبة", "النشاط البركاني", "الانفجارات", "الدمار"], "answer": "B"}, {"number": 2, "rtl": true, "text": "من العوامل التي تتحكم في مكونات الصهارة:", "options": ["الضغط", "الحرارة", "الرطوبة", "أ+ب صحيحتان"], "answer": "D"}, {"number": 3, "rtl": true, "text": "آخر الأمواج الزلزالية وصولًا إلى محطة رصد الزلازل وهي أبطأها:", "options": ["الأولية", "الثانوية", "السطحية", "جميع ما سبق"], "answer": "C"}, {"number": 4, "rtl": true, "text": "تبلغ قوة الزلزال أكبر ما يمكن في:", "options": ["المركز السطحي للزلزال", "بؤرة الزلزال", "صدع الزلزال", "قشرة الأرض"], "answer": "B"}, {"number": 5, "rtl": true, "text": "السجل الذي يتم الحصول عليه من جهاز مقياس الزلازل يسمى:", "options": ["السيزمومتر", "السيزموجرام", "مقياس رختر", "ميركالي المعدل"], "answer": "B"}, {"number": 6, "rtl": true, "text": "يتم وصف حجم الزلزال بناءً على مقدار الضرر الذي أحدثه الزلزال،بواسطة جهاز ُيسمى:", "options": ["ميركالي المعدل", "العزم الزلزالي", "مقياس رختر", "السيزمومتر"], "answer": "A"}, {"number": 7, "rtl": true, "text": "حركة محيطية كبيرة تتولد بفعل حركات رأسية لقاع البحر أثناء حدوث زلزال:", "options": ["انهيار اليابسة", "تسونامي", "الفجوات الزلزالية", "تراكم الجهد"], "answer": "B"}, {"number": 8, "rtl": true, "text": "ما نوع البركان الذي يمثل أكبر خطر على الإنسان والبيئة؟", "options": ["الدرعي", "المركب", "المخروطي", "الطفوح"], "answer": "B"}, {"number": 9, "rtl": true, "text": "ما العامل الذي ال يؤثر في تشكل الصهارة؟", "options": ["الزمن", "درجة الحرارة", "الضغط", "المياه"], "answer": "A"}, {"number": 10, "rtl": true, "text": "ما نوع الموجات الزلزالية التي تخترق اللب الخارجي للأرض؟", "options": ["الموجات الثانوية", "الموجات السطحية", "الموجات الأولية", "الموجات الأولية والثانوية"], "answer": "C"}, {"number": 11, "rtl": true, "text": "ما المقياس الذي يستعمل في قياس شدة الزلازل؟", "options": ["رختر", "مقياس العزم الزلزالي", "مقياس ميركالي المعدل", "السيزموجرام"], "answer": "C"}, {"number": 12, "rtl": true, "text": "ما المصطلح الذي يدل على: جميع العمليات المصاحبة لخروج الصهارة والسوائل الساخنة والغازات من سطح الأرض؟", "options": ["الصهارة", "النشاط البركاني", "البركان", "اللابة"], "answer": "B"}]}]};
+const IMAGES = {};
+const KEY = "spaceTrainingV1";
+let store = load();
+let mode = "training"; // training | exam | mastery
+let order = "seq"; // seq | random
+let session = null;
+
+function load(){
+  try{ return JSON.parse(localStorage.getItem(KEY)) || fresh(); }catch(e){ return fresh(); }
+}
+function fresh(){ return {attempts:{}, mistakes:{}, mastery:{}}; }
+function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function allQuestions(){
+  const out=[];
+  DATA.chapters.filter(ch=>!ch.excludeFromMixed).forEach(ch => ch.questions.forEach(q => out.push({...q, chapterId:ch.id, chapterTitle:ch.title})));
+  return out;
+}
+function chapterQuestions(id){
+  if(id===0) return allQuestions();
+  const ch = DATA.chapters.find(c=>c.id===id);
+  return ch.questions.map(q=>({...q, chapterId:ch.id, chapterTitle:ch.title}));
+}
+function qid(q){ return q.chapterId+"-"+q.number; }
+function mistakeCount(chId){
+  return Object.keys(store.mistakes).filter(k=>store.mistakes[k] && (chId===undefined || k.startsWith(chId+"-"))).length;
+}
+function fmtAttempt(a){
+  if(!a) return "لم تبدأ بعد";
+  return a.score+" من "+a.total+" ("+Math.round(a.score/a.total*100)+"٪)";
+}
+function masteryText(id){
+  const m = store.mastery[id];
+  if(!m || !m.runs) return "لم تجربه بعد";
+  if(m.mastered) return "أتقنته ✓ (أطول سلسلة "+m.bestStreak+")";
+  return "أطول سلسلة "+m.bestStreak+" · مرات الإعادة "+(m.restarts||0);
+}
+
+function renderHome(){
+  session=null;
+  const app=document.getElementById("app");
+  let h = "";
+  h += `<p><a href="index.html" style="color:var(--blue);text-decoration:none;font-weight:700">‹ كل المواد</a></p><h1>${DATA.emoji} تدريب ${DATA.subject}</h1><p class="sub">${DATA.subtitle}</p>${DATA.notice?`<div class="notice">${DATA.notice}</div>`:""}`;
+  if(DATA.notice && !localStorage.getItem(KEY+"NoticeAck")){ const m=document.createElement("div"); m.className="modal-bg"; m.innerHTML=`<div class="modal"><div class="big">📘</div><p>${DATA.notice}</p><button id="noticeOk">موافق ✓</button></div>`; document.body.appendChild(m); document.getElementById("noticeOk").onclick=()=>{ localStorage.setItem(KEY+"NoticeAck","1"); m.remove(); }; }
+  h += `<div class="seg">
+    <button class="${mode==="training"?"on":""}" onclick="setMode('training')">تدريب</button>
+    <button class="${mode==="exam"?"on":""}" onclick="setMode('exam')">اختبار</button>
+    <button class="${mode==="mastery"?"on":""}" onclick="setMode('mastery')">وضع الإتقان</button></div>`;
+  if(mode==="mastery"){
+    h += `<div class="card">في وضع الإتقان تبدأ من السؤال الأول بالترتيب، وكل إجابة صح تنقلك للي بعده. أول غلطة ترجعك تعيد الباب من جديد عشان تترسخ المعلومة.</div>`;
+  }else{
+    h += `<div class="seg">
+      <button class="${order==="seq"?"on":""}" onclick="setOrder('seq')">الأسئلة بالترتيب</button>
+      <button class="${order==="random"?"on":""}" onclick="setOrder('random')">الأسئلة عشوائيًا</button></div>`;
+  }
+  h += `<div class="big mixed" onclick="startSession(0)"><h2>تدريب مختلط</h2><p>كل ${DATA.unitWord==="الباب"?"الأبواب":"الوحدات"} معًا · ${allQuestions().length} سؤالًا</p></div>`;
+  const mc = mistakeCount();
+  if(mc>0){
+    h += `<div class="big mistakes" onclick="startMistakes()"><h2>مراجعة أخطائي</h2><p>${mc} أسئلة أخطأت فيها — أجبها صح وتختفي من القائمة</p></div>`;
+  }
+  if(DATA.flashcards){const known=flashKnown();h+=`<div class="flash" onclick="startFlash()"><h2>🃏 حفظ القوانين</h2><p>${DATA.flashcards.length} قانونًا · أتقنت ${known.size} منها · اضغط للبدء</p></div>`;}
+  if(DATA.summaries){h+=`<h2>🎬 ملخصات وشرح الأبواب</h2><p class="sub">اضغط الباب عشان يفتح فيديو الشرح والملخص</p>`+DATA.summaries.map(sm=>`<details class="card sumcard"><summary><span>${esc(sm.label)} — ${esc(sm.title)}</span><span class="chev">▾</span></summary>${sm.videoFile?`<video class="vid" controls preload="none" src="${sm.videoFile}"></video>`:""}<img class="qimg" src="${IMAGES[sm.image]}" alt="ملخص ${esc(sm.title)}" onclick="openZoom(this.src)"><p>اضغط الصورة للتكبير</p></details>`).join("");}
+  h += `<h2>${DATA.unitWord==="الباب"?"الأبواب":"الوحدات والأقسام"}</h2>`;
+  DATA.chapters.forEach(ch=>{
+    const a=store.attempts[ch.id];
+    const best=a&&a.best, last=a&&a.last;
+    const pct=best?Math.round(best.score/best.total*100):0;
+    h += `<div class="card chapter">
+      <h3>${esc(ch.label)}</h3>
+      <h2>${esc(ch.title)}</h2>
+      <div class="count">${ch.questions.length} سؤالًا</div>
+      <div class="stats">
+        <span class="k">أفضل نتيجة</span><span class="v">${fmtAttempt(best)}</span>
+        <span class="k">آخر محاولة</span><span class="v">${fmtAttempt(last)}</span>
+        <span class="k">وضع الإتقان</span><span class="v">${masteryText(ch.id)}</span>
+        <span class="k">أخطاء حالية</span><span class="v red">${mistakeCount(ch.id)}</span>
+      </div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      ${ch.videoEmbed?`<iframe class="yt" loading="lazy" src="https://www.youtube.com/embed/${ch.videoEmbed}" title="فيديو شرح الباب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`:ch.videoFile?`<video class="vid" controls preload="none" src="${ch.videoFile}"></video>`:ch.videoUrl?`<a class="videobtn" href="${ch.videoUrl}" target="_blank" rel="noopener">${ch.videoLabel}</a>`:""}
+      <button class="btn" onclick="startSession(${ch.id})">${best?"تدرّب مرة ثانية":"ابدأ التدريب"}</button>
+    </div>`;
+  });
+  h += `<footer>بالتوفيق يا بطل 💪<br>© تطوير: إسماعيل عواجي · مجدي الزهراوي<br>
+    <button class="smallbtn" style="margin-top:10px" onclick="confirmReset()">تصفير تقدمي على هذا الجهاز</button>
+    <div id="resetConfirm"></div></footer>`;
+  app.innerHTML=h;
+  window.scrollTo(0,0);
+}
+function setMode(m){ mode=m; renderHome(); }
+function setOrder(o){ order=o; renderHome(); }
+function confirmReset(){
+  document.getElementById("resetConfirm").innerHTML =
+    `<p style="margin-top:12px">بيتمسح تقدمك ونتائجك وأخطاؤك من هذا الجهاز فقط. متأكد؟</p>
+     <div class="row"><button class="btn danger" onclick="doReset()">نعم، ابدأ من الصفر</button>
+     <button class="btn ghost" onclick="renderHome()">إلغاء</button></div>`;
+}
+function doReset(){ store=fresh(); save(); renderHome(); }
+
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function startSession(chId){
+  let qs=chapterQuestions(chId);
+  if(mode!=="mastery" && order==="random") qs=shuffle([...qs]);
+  session={chId, title: chId===0?"تدريب مختلط":DATA.chapters.find(c=>c.id===chId).title,
+    questions:qs, idx:0, answers:[], streak:0, mistakesRound:false};
+  if(mode==="mastery"){
+    const m=store.mastery[chId]||{bestStreak:0,restarts:0,runs:0,mastered:false};
+    m.runs=(m.runs||0)+1; store.mastery[chId]=m; save();
+  }
+  renderQuestion();
+}
+function startMistakes(){
+  const qs=allQuestions().filter(q=>store.mistakes[qid(q)]);
+  if(!qs.length){ renderHome(); return; }
+  session={chId:-1,title:"مراجعة أخطائي",questions:qs,idx:0,answers:[],streak:0,mistakesRound:true};
+  renderQuestion();
+}
+function restartSession(){
+  if(!session) return;
+  if(session.mistakesRound){ startMistakes(); return; }
+  if(mode==="mastery"){
+    const m=store.mastery[session.chId]||{bestStreak:0,restarts:0,runs:0};
+    m.restarts=(m.restarts||0)+1; m.runs=(m.runs||0)+1; store.mastery[session.chId]=m; save();
+    session.idx=0; session.answers=[]; session.streak=0; renderQuestion();
+  }else{
+    startSession(session.chId);
+  }
+}
+function renderQuestion(){
+  const s=session, q=s.questions[s.idx];
+  const app=document.getElementById("app");
+  let h=`<div class="topbar"><button class="smallbtn" onclick="renderHome()">‹ خروج</button>
+    <span class="title">${esc(s.title)}</span>
+    <button class="smallbtn" onclick="restartSession()">إعادة من البداية</button></div>`;
+  h+=`<div>سؤال ${s.idx+1} من ${s.questions.length}${mode==="mastery"&&!s.mistakesRound?` · <span class="streak">صح ×${s.streak}</span>`:""}</div>`;
+  h+=`<div class="bar"><i style="width:${s.idx/s.questions.length*100}%"></i></div>`;
+  if(q.extraImage) h+=`<img class="extra" src="${IMAGES[q.extraImage]}" alt="الرسم البياني" onclick="openZoom(this.src)">`;
+  const chObj=DATA.chapters.find(c=>c.id===s.chId);
+  if(chObj && chObj.videoEmbed) h+=`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو شرح الباب</summary><iframe class="yt" loading="lazy" src="https://www.youtube.com/embed/${chObj.videoEmbed}" title="فيديو شرح الباب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></details>`; else if(chObj && chObj.videoFile) h+=`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو الشرح</summary><video class="vid" controls preload="none" src="${chObj.videoFile}"></video></details>`; else if(chObj && chObj.videoUrl) h+=`<a class="videobtn" href="${chObj.videoUrl}" target="_blank" rel="noopener">${chObj.videoLabel}</a>`;
+  if(q.image) h+=`<img class="qimg" src="${IMAGES[q.image]}" alt="سؤال ${q.number}" onclick="openZoom(this.src)">`;
+  if(q.text) h+=`<div class="qtext" ${q.rtl?'style="direction:rtl;text-align:right"':""}>${esc(q.text)}</div>`;
+  h+=`<div class="answers${q.options?" text":""}">${["A","B","C","D"].map((L,i)=>`<button id="ans-${L}" onclick="answer('${L}')">${q.options?`<b>${L}</b> &nbsp;${esc(q.options[i])}`:L}</button>`).join("")}</div>`;
+  h+=`<div id="fb"></div>`;
+  app.innerHTML=h;
+  window.scrollTo(0,0);
+}
+function answer(L){
+  const s=session, q=s.questions[s.idx];
+  const correct = L===q.answer;
+  s.answers.push({q, chosen:L, correct});
+  if(correct){ delete store.mistakes[qid(q)]; } else { store.mistakes[qid(q)]=true; }
+  save();
+  ["A","B","C","D"].forEach(x=>{ document.getElementById("ans-"+x).disabled=true; });
+  const fb=document.getElementById("fb");
+  const isLast = s.idx===s.questions.length-1;
+  if(mode==="exam" && !s.mistakesRound){
+    document.getElementById("ans-"+L).classList.add("selected");
+    fb.innerHTML=`<button class="btn" style="margin-top:16px" onclick="next()">${isLast?"إنهاء وعرض النتيجة":"التالي"}</button>`;
+    return;
+  }
+  document.getElementById("ans-"+q.answer).classList.add("correct");
+  if(!correct) document.getElementById("ans-"+L).classList.add("wrong");
+  if(mode==="mastery" && !s.mistakesRound){
+    if(correct){
+      s.streak++;
+      const m=store.mastery[s.chId]; if(m && s.streak>m.bestStreak){ m.bestStreak=s.streak; save(); }
+      fb.innerHTML=`<div class="feedback ok">أحسنت ✓ صح ×${s.streak}${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>`;
+      setTimeout(()=>{ if(session===s) next(); }, 900);
+    }else{
+      fb.innerHTML=`<div class="feedback bad">غلطت في السؤال ${s.idx+1} — الإجابة الصحيحة ${q.answer}. نرجع من البداية عشان تترسخ.${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>
+        <button class="btn warn" style="margin-top:12px" onclick="restartSession()">إعادة الباب من جديد</button>
+        <button class="btn ghost" style="margin-top:10px" onclick="renderHome()">خروج</button>`;
+    }
+    return;
+  }
+  fb.innerHTML=`<div class="feedback ${correct?"ok":"bad"}">${correct?"أحسنت ✓ إجابة صحيحة":"خطأ ✗ الإجابة الصحيحة "+q.answer}${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>
+    <button class="btn" style="margin-top:12px" onclick="next()">${isLast?"عرض النتيجة":"التالي"}</button>`;
+}
+function next(){
+  const s=session;
+  if(s.idx < s.questions.length-1){ s.idx++; renderQuestion(); }
+  else finish();
+}
+function finish(){
+  const s=session;
+  const score=s.answers.filter(a=>a.correct).length;
+  const total=s.questions.length;
+  let masteredNow=false;
+  if(!s.mistakesRound && s.chId>=0){
+    const a=store.attempts[s.chId]||{};
+    a.last={score,total};
+    if(!a.best || score/a.total > a.best.score/a.best.total) a.best={score,total};
+    store.attempts[s.chId]=a;
+    if(mode==="mastery" && score===total){
+      const m=store.mastery[s.chId]||{bestStreak:0,restarts:0,runs:1};
+      m.mastered=true; m.bestStreak=total; store.mastery[s.chId]=m; masteredNow=true;
+    }
+    save();
+  }
+  const wrong=s.answers.filter(a=>!a.correct);
+  let h=`<div class="card center">`;
+  if(masteredNow) h+=`<h1>🏆 أتقنت الباب!</h1><p class="sub">خلصته كاملًا دون أي غلطة.</p>`;
+  else h+=`<h1>نتيجتك</h1>`;
+  h+=`<div class="result-score">${score} من ${total}</div>
+      <p class="sub">${Math.round(score/total*100)}٪ — ${esc(s.title)}</p></div>`;
+  if(wrong.length){
+    h+=`<div class="card"><h2>أسئلة أخطأت فيها (${wrong.length})</h2>`;
+    wrong.forEach(a=>{
+      h+=`<div class="mistake-item"><p>إجابتك <b class="red">${a.chosen}</b> · الصحيحة <b class="green">${a.q.answer}</b>${a.q.note?`<br><span class="sub">${esc(a.q.note)}</span>`:""}</p>
+          ${a.q.image?`<img src="${IMAGES[a.q.image]}" alt="سؤال">`:`<div class="qtext" ${a.q.rtl?'style="direction:rtl;text-align:right"':""}>${esc(a.q.text)}</div>`}</div>`;
+    });
+    h+=`</div><button class="btn warn" onclick="startMistakes()">تدرّب على أخطائي فقط</button><div style="height:10px"></div>`;
+  }
+  h+=`<button class="btn" onclick="${s.mistakesRound?"startMistakes()":"startSession("+s.chId+")"}">إعادة مرة ثانية</button>
+      <div style="height:10px"></div>
+      <button class="btn ghost" onclick="renderHome()">الرجوع للقائمة</button>`;
+  document.getElementById("app").innerHTML=h;
+  window.scrollTo(0,0);
+}
+function openZoom(src){ document.getElementById("zoomImg").src=src; document.getElementById("zoom").classList.remove("hidden"); }
+function closeZoom(){ document.getElementById("zoom").classList.add("hidden"); }
+let flash={list:[],i:0,revealed:false};
+function flashKnown(){try{return new Set(JSON.parse(localStorage.getItem(KEY+"Flash")||"[]"))}catch(e){return new Set()}}
+function saveFlashKnown(set){localStorage.setItem(KEY+"Flash",JSON.stringify([...set]))}
+function startFlash(onlyUnknown){
+  const known=flashKnown();
+  let list=DATA.flashcards.map((f,i)=>i).filter(i=>!onlyUnknown||!known.has(i));
+  if(!list.length)list=DATA.flashcards.map((f,i)=>i);
+  flash={list:shuffle(list),i:0,revealed:false};
+  renderFlash();
+}
+function renderFlash(){
+  const known=flashKnown();
+  if(flash.i>=flash.list.length){
+    const left=DATA.flashcards.length-known.size;
+    app.innerHTML=`<div class="topbar"><button onclick="renderHome()">✕ خروج</button></div>
+    <div class="fcard"><div class="fname">${left===0?"🎉 أتقنت كل القوانين!":"انتهت الجولة"}</div>
+    <div class="fchap">أتقنت ${known.size} من ${DATA.flashcards.length} قانونًا${left?` · باقي ${left} للمراجعة`:""}</div></div>
+    ${left?`<button class="btn" onclick="startFlash(true)">مراجعة اللي ما أتقنتها فقط</button>`:""}
+    <button class="btn ghost" onclick="startFlash()">جولة جديدة بكل القوانين</button>
+    <button class="btn ghost" onclick="renderHome()">الرجوع للقائمة</button>`;
+    window.scrollTo(0,0);return;
+  }
+  const idx=flash.list[flash.i], f=DATA.flashcards[idx];
+  app.innerHTML=`<div class="topbar"><button onclick="renderHome()">✕ خروج</button><span>بطاقة ${flash.i+1} من ${flash.list.length}</span><span>أتقنت ${known.size}/${DATA.flashcards.length}</span></div>
+  <div class="fcard"><div class="fchap">${esc(f.chapter)}</div><div class="fname">${esc(f.name)}</div>
+  ${flash.revealed?`<div class="fformula">${esc(f.formula)}</div><div class="funit">${esc(f.unit)}</div>`:`<div class="fchap">تذكّر الصيغة في بالك أولًا، ثم اكشفها</div>`}</div>
+  ${flash.revealed?`<div class="fbtns"><button class="btn" onclick="markFlash(true)">✓ أعرفها</button><button class="btn ghost" onclick="markFlash(false)">↺ لسا أراجعها</button></div>`
+                  :`<button class="btn" onclick="flash.revealed=true;renderFlash()">اكشف القانون</button>`}`;
+  window.scrollTo(0,0);
+}
+function markFlash(knownIt){
+  const known=flashKnown(), idx=flash.list[flash.i];
+  if(knownIt)known.add(idx);else known.delete(idx);
+  saveFlashKnown(known);flash.i++;flash.revealed=false;renderFlash();
+}
+renderHome();
+</script>
+</body>
+</html>
