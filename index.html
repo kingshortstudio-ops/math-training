@@ -34,6 +34,23 @@ details.plan h3{margin:16px 0 6px;font-size:17px}
 details.plan p,details.plan li{color:#c9d6f2;line-height:1.9}
 details.plan ul{margin:4px 0;padding-inline-start:20px}
 footer{color:var(--muted);text-align:center;font-size:14px;margin-top:22px;line-height:1.8}
+.cal-wrap{background:linear-gradient(160deg,#16233f,#101a30);border:1px solid var(--border);border-radius:24px;padding:16px;box-shadow:0 14px 34px rgba(0,0,0,.35);margin-top:12px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.cal-head b{font-size:19px}
+.cal-head span{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.cal .wd{text-align:center;font-size:12px;color:var(--muted);padding:2px 0;font-weight:700}
+.cal button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;color:var(--text);padding:10px 2px 8px;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.cal button:active{transform:scale(.94)}
+.cal button .n{font-size:19px;font-weight:900;display:block;line-height:1.1}
+.cal button .i{font-size:14px;display:block;margin-top:3px;letter-spacing:1px}
+.cal button.exam{background:linear-gradient(150deg,#b45309,#dc2626);border-color:transparent;box-shadow:0 8px 18px rgba(220,38,38,.35)}
+.cal button.sel{outline:3px solid #38bdf8;outline-offset:1px;box-shadow:0 10px 22px rgba(56,189,248,.35);transform:translateY(-2px)}
+.cal-detail{margin-top:14px;background:linear-gradient(150deg,rgba(56,189,248,.16),rgba(167,139,250,.14));border:1px solid rgba(56,189,248,.35);border-radius:20px;padding:16px;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cal-detail h3{margin:0 0 10px;font-size:19px}
+.cal-detail ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.cal-detail li{background:rgba(0,0,0,.25);border-radius:12px;padding:9px 12px;line-height:1.6}
 </style>
 </head>
 <body>
