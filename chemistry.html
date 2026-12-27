@@ -508,7 +508,8 @@ window.openChangelog=function(){
   m.onclick=function(e){ if(e.target===m) m.remove(); };
   document.onkeydown=function(e){ if(e.key==="Escape") m.remove(); };
  };
- var vb=document.getElementById("versionBtn"); if(vb){ vb.textContent="الإصدار "+RELEASES[0].v+" · سجل الإصدارات"; vb.onclick=window.openChangelog; }
+ document.addEventListener("click",function(e){ if(e.target&&e.target.id==="versionBtn") window.openChangelog(); });
+ setInterval(function(){ var vb=document.getElementById("versionBtn"); if(vb&&vb.textContent.indexOf(RELEASES[0].v)<0) vb.textContent="الإصدار "+RELEASES[0].v+" · سجل الإصدارات"; },500);
 })();
 </script>
 </body>
