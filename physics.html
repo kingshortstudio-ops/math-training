@@ -227,7 +227,7 @@ function renderHome(){
       <button class="btn" onclick="startSession(${ch.id})">${best?"مرة ثانية":"ابدأ "+modeVerb()}</button>
     </div>`;
   });
-  h += `<footer>بالتوفيق يا بطل 💪<br>© تطوير: إسماعيل عواجي · مجدي الزهراوي<br><a href="https://wa.me/966564877507?text=%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%3A%20" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','contact_click');if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'contact-click',event:true});" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;font-weight:900;padding:10px 18px;border-radius:99px;text-decoration:none">💬 تواصل معنا · عندك ملاحظة؟</a><br>
+  h += `<footer>بالتوفيق يا بطل 💪<br>© تطوير: إسماعيل عواجي · مجدي الزهراوي<br><button id="versionBtn" style="background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline">سجل الإصدارات</button><br><a href="https://wa.me/966564877507?text=%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%3A%20" target="_blank" rel="noopener" onclick="if(window.gtag)gtag('event','contact_click');if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'contact-click',event:true});" style="display:inline-block;margin-top:10px;background:#25d366;color:#fff;font-weight:900;padding:10px 18px;border-radius:99px;text-decoration:none">💬 تواصل معنا · عندك ملاحظة؟</a><br>
     <button class="smallbtn" style="margin-top:10px" onclick="confirmReset()">تصفير تقدمي على هذا الجهاز</button>
     <div id="resetConfirm"></div></footer>`;
   app.innerHTML=h;
@@ -499,6 +499,16 @@ if(!localStorage.getItem("siteDisclaimerSeen")){
   html+='<button id="whatsNewOk">تمام، فهمت ✓</button></div>';
   m.innerHTML=html; document.body.appendChild(m);
   document.getElementById("whatsNewOk").onclick=function(){ localStorage.setItem("whatsNewSeen",RELEASES[0].v); m.remove(); };
+window.openChangelog=function(){
+  var m=document.createElement("div"); m.className="modal-bg";
+  var html='<div class="modal"><button aria-label="إغلاق" style="float:left;background:none;border:0;color:inherit;font-size:22px;cursor:pointer" onclick="this.closest(\'.modal-bg\').remove()">✕</button><h2>📜 سجل الإصدارات</h2>';
+  RELEASES.forEach(function(r){ html+='<p style="margin:12px 0 4px;font-weight:900">الإصدار '+r.v+'</p><ul style="text-align:right;line-height:2">'+r.items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul>'; });
+  html+='<button class="btn" onclick="this.closest(\'.modal-bg\').remove()">إغلاق</button></div>';
+  m.innerHTML=html; document.body.appendChild(m);
+  m.onclick=function(e){ if(e.target===m) m.remove(); };
+  document.onkeydown=function(e){ if(e.key==="Escape") m.remove(); };
+ };
+ var vb=document.getElementById("versionBtn"); if(vb){ vb.textContent="الإصدار "+RELEASES[0].v+" · سجل الإصدارات"; vb.onclick=window.openChangelog; }
 })();
 </script>
 </body>
