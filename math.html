@@ -206,7 +206,7 @@ function renderHome(){
   h += `<h2>${DATA.unitWord==="الباب"?"الأبواب":"الوحدات والأقسام"}</h2>`;
   DATA.chapters.forEach(ch=>{
     const a=store.attempts[ch.id];
-    const best=a&&a.best, last=a&&a.last;
+    let best=a&&a.best; const last=a&&a.last; if(last&&(!best||last.score/last.total>best.score/best.total)) best=last;
     const pct=best?Math.round(best.score/best.total*100):0;
     h += `<div class="card chapter">
       <h3>${esc(ch.label)}</h3>
@@ -363,7 +363,7 @@ function finish(){
   if(!s.mistakesRound && s.chId>=0){
     const a=store.attempts[s.chId]||{};
     a.last={score,total};
-    if(!a.best || score/a.total > a.best.score/a.best.total) a.best={score,total};
+    if(!a.best || score/total > a.best.score/a.best.total) a.best={score,total};
     store.attempts[s.chId]=a;
     if(mode==="mastery" && score===total){
       const m=store.mastery[s.chId]||{bestStreak:0,restarts:0,runs:1};
