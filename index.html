@@ -156,7 +156,7 @@ document.querySelectorAll(".subject[data-key]").forEach(function(card){
 <script>
 if(!localStorage.getItem("siteDisclaimerSeen")){
  var dm=document.createElement("div"); dm.className="modal-bg";
- dm.innerHTML='<div class="modal"><h2 style="margin:0 0 12px">أهلًا بك 👋</h2><p style="line-height:1.9">هذا الموقع عمل شخصي ومجهود فردي من طلاب مثلكم، هدفه يساعدكم تذاكرون وتستعدون للاختبارات.<br>ما فيه أحد معصوم من الخطأ، فقد تجد سؤالًا فيه غلط أو التباس؛ لا تعتمد عليه وبلّغنا بزر الواتساب، وارجع دائمًا إلى كتابك وأستاذك.<br>بالتوفيق يا بطل 💪</p><button class="btn" id="disclaimerOk">تمام، فهمت ✓</button></div>';
+ dm.innerHTML='<div class="modal"><h2 style="margin:0 0 12px">أهلًا بك 👋</h2><p style="line-height:1.9">هذا الموقع عمل شخصي ومجهود فردي من طلاب مثلكم، هدفه يساعدكم تذاكرون وتستعدون للاختبارات.<br>ما فيه أحد معصوم من الخطأ، فقد تجد سؤالًا فيه غلط أو التباس؛ لا تعتمد عليه وبلّغنا بزر الواتساب، وارجع دائمًا إلى كتابك وأستاذك.<br>بالتوفيق يا بطل 💪</p><button class="btn" id="disclaimerOk">تمام، فهمت ✓</button><a class="btn" style="display:block;text-align:center;text-decoration:none;margin-top:10px;background:#25d366" href="https://wa.me/966564877507?text=%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%A3%D9%88%20%D8%AE%D8%B7%D8%A3%20%D9%81%D9%8A%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%3A%20" target="_blank" rel="noopener">💬 راسلنا: أرسل ملاحظة أو خطأ</a></div>';
  document.body.appendChild(dm);
  document.getElementById("disclaimerOk").onclick=function(){localStorage.setItem("siteDisclaimerSeen","1");dm.remove();};
 }
