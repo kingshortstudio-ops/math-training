@@ -92,7 +92,7 @@ html[data-theme="light"] .modal .seg{background:#e8eef9}html[data-theme="light"]
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet"><script>(function(){var t=localStorage.getItem("siteTheme");if(t)document.documentElement.dataset.theme=t;
 document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="themeBtn";
-function label(){b.textContent=document.documentElement.dataset.theme==="light"?"🌙 داكن":"☀️ فاتح";}
+function label(){b.textContent=document.documentElement.dataset.theme==="light"?"🌙":"☀️";b.title=document.documentElement.dataset.theme==="light"?"الوضع الداكن":"الوضع الفاتح";}
 label();b.onclick=function(){var n=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=n;localStorage.setItem("siteTheme",n);label();};
 document.body.appendChild(b);});})();</script></head>
 <body>
