@@ -128,6 +128,16 @@ async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); await 
     {v:"1.1", items:["بعد اختيار الإجابة تنزل الصفحة بنفسها للنتيجة وزر «التالي».","وضع الإتقان صار فيه خيار الأسئلة عشوائيًا."]},
     {v:"1.0", items:["اضغط «ابدأ» على أي باب واختر: تدريب أو اختبار أو إتقان، بالترتيب أو عشوائيًا.","في الفيزياء فيديو واحد فوق: شرح القوانين كامل بمثال لكل قانون.","انضافت مادة علوم الأرض والفضاء.","تقدر تثبّت الموقع على جهازك من زر التثبيت في الرئيسية.","الموقع صار متناسق مع الجوال والآيباد واللابتوب والتلفزيون.","من الكمبيوتر: اختر الإجابة بـ1-4 أو A-D، وEnter للي بعده."]}
   ];
+window.openChangelog=function(){
+  var m=document.createElement("div"); m.className="modal-bg";
+  var html='<div class="modal"><button aria-label="إغلاق" style="float:left;background:none;border:0;color:inherit;font-size:22px;cursor:pointer" onclick="this.closest(\'.modal-bg\').remove()">✕</button><h2>📜 سجل الإصدارات</h2>';
+  RELEASES.forEach(function(r){ html+='<p style="margin:12px 0 4px;font-weight:900">الإصدار '+r.v+'</p><ul style="text-align:right;line-height:2">'+r.items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul>'; });
+  html+='<button class="btn" onclick="this.closest(\'.modal-bg\').remove()">إغلاق</button></div>';
+  m.innerHTML=html; document.body.appendChild(m);
+  m.onclick=function(e){ if(e.target===m) m.remove(); };
+  document.onkeydown=function(e){ if(e.key==="Escape") m.remove(); };
+ };
+ var vb=document.getElementById("versionBtn"); if(vb){ vb.textContent="الإصدار "+RELEASES[0].v+" · سجل الإصدارات"; vb.onclick=window.openChangelog; }
   var seen=localStorage.getItem("whatsNewSeen");
   if(seen && seen.indexOf("2026")===0) seen="1.0";
   var idx=RELEASES.findIndex(function(r){return r.v===seen;});
