@@ -298,7 +298,7 @@ function renderQuestion(){
   const app=document.getElementById("app");
   let h=`<div class="topbar"><button class="smallbtn" onclick="renderHome()">‹ خروج</button>
     <span class="title">${esc(s.title)}</span>
-    ${s.mistakesRound?"":`<button class="smallbtn" onclick="chooseStart(${s.chId})">تغيير الطريقة</button>`}<button class="smallbtn" title="إعادة من البداية" onclick="restartSession()">↻</button></div>`;
+    <button class="smallbtn" onclick="restartSession()">إعادة من البداية</button></div>`;
   h+=`<div>سؤال ${s.idx+1} من ${s.questions.length}${mode==="mastery"&&!s.mistakesRound?` · <span class="streak">صح ×${s.streak}</span>`:""}</div>`;
   h+=`<div class="bar"><i style="width:${s.idx/s.questions.length*100}%"></i></div>`;
   if(q.extraImage) h+=`<img class="extra" src="${IMAGES[q.extraImage]}" alt="الرسم البياني" onclick="openZoom(this.src)">`;
