@@ -101,11 +101,11 @@ document.body.appendChild(b);});})();</script></head>
 <div class="brand"><img class="logo" src="logo.png" alt="شعار موقع التدريب الموحد"><h1>موقع التدريب الموحد</h1></div>
 <p class="sub">ثالث ثانوي — اختر مادتك وابدأ 🎯</p>
 <button class="installbtn" id="installBtn" style="display:none" onclick="installApp()">📲 ثبّت الموقع على جهازك</button>
-<a class="subject math" data-key="mathTrainingV1" data-total="93" href="math.html"><span class="icon">📐</span><span><h2>الرياضيات</h2><span class="chip">93 سؤالًا · 4 أبواب</span></span><span class="arrow">←</span></a>
-<a class="subject english" data-key="englishTrainingV1" data-total="106" href="english.html"><span class="icon">🇬🇧</span><span><h2>الإنجليزية</h2><span class="chip">106 أسئلة · 6 وحدات</span></span><span class="arrow">←</span></a>
-<a class="subject chemistry" data-key="chemistryTrainingV1" data-total="100" href="chemistry.html"><span class="icon">🧪</span><span><h2>الكيمياء</h2><span class="chip">100 سؤال · 4 وحدات</span></span><span class="arrow">←</span></a>
-<a class="subject space" data-key="spaceTrainingV1" data-total="77" href="space.html"><span class="icon">🪐</span><span><h2>علوم الأرض والفضاء</h2><span class="chip">77 سؤالًا · 6 فصول</span></span><span class="arrow">←</span></a>
-<a class="subject physics" data-key="physicsTrainingV1" data-total="122" href="physics.html"><span class="icon">⚛️</span><span><h2>الفيزياء</h2><span class="chip">ملخصات · قوانين · تعاريف · مسائل / 122 سؤالًا</span></span><span class="arrow">←</span></a>
+<a class="subject math" data-exam="2027-01-03T07:30:00+03:00" data-key="mathTrainingV1" data-total="93" href="math.html"><span class="icon">📐</span><span><h2>الرياضيات</h2><span class="chip">93 سؤالًا · 4 أبواب</span></span><span class="arrow">←</span></a>
+<a class="subject english" data-exam="2027-01-06T07:30:00+03:00" data-key="englishTrainingV1" data-total="106" href="english.html"><span class="icon">🇬🇧</span><span><h2>الإنجليزية</h2><span class="chip">106 أسئلة · 6 وحدات</span></span><span class="arrow">←</span></a>
+<a class="subject chemistry" data-exam="2027-01-05T07:30:00+03:00" data-key="chemistryTrainingV1" data-total="100" href="chemistry.html"><span class="icon">🧪</span><span><h2>الكيمياء</h2><span class="chip">100 سؤال · 4 وحدات</span></span><span class="arrow">←</span></a>
+<a class="subject space" data-exam="2027-01-04T07:30:00+03:00" data-key="spaceTrainingV1" data-total="77" href="space.html"><span class="icon">🪐</span><span><h2>علوم الأرض والفضاء</h2><span class="chip">77 سؤالًا · 6 فصول</span></span><span class="arrow">←</span></a>
+<a class="subject physics" data-exam="2027-01-04T07:30:00+03:00" data-key="physicsTrainingV1" data-total="122" href="physics.html"><span class="icon">⚛️</span><span><h2>الفيزياء</h2><span class="chip">ملخصات · قوانين · تعاريف · مسائل / 122 سؤالًا</span></span><span class="arrow">←</span></a>
 <footer>بالتوفيق يا بطل 💪<br><br>© حقوق التطوير محفوظة<br><b>إسماعيل عواجي · مجدي الزهراوي</b><br>مطوّرا المنصة</footer>
 </div>
 <script>
@@ -161,6 +161,15 @@ if(!localStorage.getItem("siteDisclaimerSeen")){
  document.body.appendChild(dm);
  document.getElementById("disclaimerOk").onclick=function(){localStorage.setItem("siteDisclaimerSeen","1");dm.remove();};
 }
+</script>
+<script>
+document.querySelectorAll(".subject[data-exam]").forEach(function(card){
+  var exam=new Date(card.dataset.exam), now=new Date();
+  var days=Math.ceil((exam-now)/86400000);
+  var txt=days>1?("⏳ باقي "+days+" أيام على الاختبار"):days===1?"⏳ باقي يوم واحد على الاختبار":days===0?"⏳ الاختبار اليوم!":"✅ انتهى الاختبار";
+  var d=document.createElement("div"); d.style.cssText="margin-top:6px;font-weight:900;font-size:15px"; d.textContent=txt;
+  card.querySelector("span:nth-child(2)").appendChild(d);
+});
 </script>
 </body>
 </html>
