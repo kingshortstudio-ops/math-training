@@ -161,7 +161,7 @@ function load(){
 }
 function fresh(){ return {attempts:{}, mistakes:{}, mastery:{}}; }
 function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
-function noteHtml(t){var x=esc(t).replace(/&lt;/g,"\u0001").replace(/&gt;/g,"\u0002");x=x.replace(/([A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+(?: [A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+)*)/g,'<bdi dir="ltr" style="unicode-bidi:isolate">$1</bdi>');return x.replace(/\u0001/g,"&lt;").replace(/\u0002/g,"&gt;");}
+function noteHtml(t){var x=esc(t).replace(/&lt;/g,"\u0001").replace(/&gt;/g,"\u0002");x=x.replace(/([A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+(?: [A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+)*)/g,function(m){return /[A-Za-z0-9\u0001\u0002]/.test(m)?'<bdi dir="ltr" style="unicode-bidi:isolate">'+m+"</bdi>":m;});return x.replace(/\u0001/g,"&lt;").replace(/\u0002/g,"&gt;");}
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function allQuestions(){
   const out=[];
