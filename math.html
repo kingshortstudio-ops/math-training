@@ -161,6 +161,7 @@ function load(){
 }
 function fresh(){ return {attempts:{}, mistakes:{}, mastery:{}}; }
 function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
+function noteHtml(t){return esc(t).replace(/([A-Za-z0-9∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+)/g,'<bdi dir="ltr">$1</bdi>');}
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function allQuestions(){
   const out=[];
@@ -332,16 +333,16 @@ function answer(L){
     if(correct){
       s.streak++;
       const m=store.mastery[s.chId]; if(m && s.streak>m.bestStreak){ m.bestStreak=s.streak; save(); }
-      fb.innerHTML=`<div class="feedback ok">أحسنت ✓ صح ×${s.streak}${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>`;
+      fb.innerHTML=`<div class="feedback ok">أحسنت ✓ صح ×${s.streak}${q.note?`<span class="note">${noteHtml(q.note)}</span>`:""}</div>`;
       setTimeout(()=>{ if(session===s) next(); }, 900);
     }else{
-      fb.innerHTML=`<div class="feedback bad">غلطت في السؤال ${s.idx+1} — الإجابة الصحيحة ${q.answer}. نرجع من البداية عشان تترسخ.${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>
+      fb.innerHTML=`<div class="feedback bad">غلطت في السؤال ${s.idx+1} — الإجابة الصحيحة ${q.answer}. نرجع من البداية عشان تترسخ.${q.note?`<span class="note">${noteHtml(q.note)}</span>`:""}</div>
         <button class="btn warn" style="margin-top:12px" onclick="restartSession()">إعادة الباب من جديد</button>
         <button class="btn ghost" style="margin-top:10px" onclick="renderHome()">خروج</button>`;
     }
     return;
   }
-  fb.innerHTML=`<div class="feedback ${correct?"ok":"bad"}">${correct?"أحسنت ✓ إجابة صحيحة":"خطأ ✗ الإجابة الصحيحة "+q.answer}${q.note?`<span class="note">${esc(q.note)}</span>`:""}</div>
+  fb.innerHTML=`<div class="feedback ${correct?"ok":"bad"}">${correct?"أحسنت ✓ إجابة صحيحة":"خطأ ✗ الإجابة الصحيحة "+q.answer}${q.note?`<span class="note">${noteHtml(q.note)}</span>`:""}</div>
     <button class="btn" style="margin-top:12px" onclick="next()">${isLast?"عرض النتيجة":"التالي"}</button>`;
 }
 function next(){
@@ -380,7 +381,7 @@ function finish(){
   if(wrong.length){
     h+=`<div class="card"><h2>أسئلة أخطأت فيها (${wrong.length})</h2>`;
     wrong.forEach(a=>{
-      h+=`<div class="mistake-item"><p>إجابتك <b class="red">${a.chosen}</b> · الصحيحة <b class="green">${a.q.answer}</b>${a.q.note?`<br><span class="sub">${esc(a.q.note)}</span>`:""}</p>
+      h+=`<div class="mistake-item"><p>إجابتك <b class="red">${a.chosen}</b> · الصحيحة <b class="green">${a.q.answer}</b>${a.q.note?`<br><span class="sub">${noteHtml(a.q.note)}</span>`:""}</p>
           ${a.q.image?`<img src="${IMAGES[a.q.image]}" alt="سؤال">`:qHtml(a.q)}</div>`;
     });
     h+=`</div><button class="btn warn" onclick="startMistakes()">تدرّب على أخطائي فقط</button><div style="height:10px"></div>`;
@@ -443,7 +444,7 @@ renderHome();
 <script data-goatcounter="https://math-training.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-SD639SCT1E"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SD639SCT1E');</script>
-<a href="https://wa.me/966564877507?text=%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%3A%20" target="_blank" rel="noopener" style="position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;background:#25d366;color:#fff;font-weight:900;padding:12px 18px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">💬 عندك ملاحظة؟</a>
+<a href="https://wa.me/966564877507?text=%D9%85%D9%84%D8%A7%D8%AD%D8%B8%D8%A9%20%D8%B9%D9%84%D9%89%20%D9%85%D9%88%D9%82%D8%B9%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%3A%20" target="_blank" rel="noopener" style="position:fixed;bottom:190px;inset-inline-start:18px;z-index:60;background:#25d366;color:#fff;font-weight:900;padding:12px 18px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">💬 عندك ملاحظة؟</a>
 <script>
 if(!localStorage.getItem("siteDisclaimerSeen")){
  var dm=document.createElement("div"); dm.className="modal-bg";
