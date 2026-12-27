@@ -168,7 +168,9 @@ function allQuestions(){
   DATA.chapters.filter(ch=>!ch.excludeFromMixed).forEach(ch => ch.questions.forEach(q => out.push({...q, chapterId:ch.id, chapterTitle:ch.title})));
   return out;
 }
+let customIds=[];
 function chapterQuestions(id){
+  if(id===-2){ const out=[]; DATA.chapters.filter(ch=>customIds.includes(ch.id)).forEach(ch=>ch.questions.forEach(q=>out.push({...q,chapterId:ch.id,chapterTitle:ch.title}))); return out; }
   if(id===0) return allQuestions();
   const ch = DATA.chapters.find(c=>c.id===id);
   return ch.questions.map(q=>({...q, chapterId:ch.id, chapterTitle:ch.title}));
