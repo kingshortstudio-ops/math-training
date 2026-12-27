@@ -209,8 +209,8 @@ function renderHome(){
     let best=a&&a.best; const last=a&&a.last; if(last&&(!best||last.score/last.total>best.score/best.total)) best=last;
     const pct=best?Math.round(best.score/best.total*100):0;
     h += `<div class="card chapter">
-      <h3>${esc(ch.label)}</h3>
-      <h2>${esc(ch.title)}</h2>
+      <h3 dir="auto">${esc(ch.label)}</h3>
+      <h2 dir="auto">${esc(ch.title)}</h2>
       <div class="count">${qCount(ch.questions.length)}</div>
       <div class="stats">
         <span class="k">أفضل نتيجة</span><span class="v">${fmtAttempt(best)}</span>
