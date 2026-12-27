@@ -118,7 +118,7 @@ img,video,iframe{max-width:100%}
 @media (min-width:1600px){.wrap{max-width:1320px}body{font-size:21px}h1{font-size:40px}.btn{font-size:21px;padding:19px}.answers button{font-size:30px}.qtext{font-size:26px}}
 @media (max-width:480px){.wrap{padding:12px 10px 40px}h1{font-size:23px}.answers button{padding:16px;font-size:22px}}
 .modal{overflow:hidden}.modal .seg button{flex:1;width:auto;padding:12px 4px;font-size:15px;border-radius:12px;background:transparent;box-shadow:none}.modal .seg button.on{background:#eef2fb;color:#12203f}
-#fb:not(:empty){position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(13,21,38,.96);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.45)}#fb:not(:empty)>*{max-width:760px;margin-inline:auto}
+body:has(#fb:not(:empty)){padding-bottom:230px}#fb:not(:empty){position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(13,21,38,.96);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:12px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -12px 32px rgba(0,0,0,.45)}#fb:not(:empty)>*{max-width:760px;margin-inline:auto}
 
 html[data-theme="light"]{--bg:#f4f7fd;--card:#ffffff;--card2:#e8eef9;--text:#12203f;--muted:#5a6b8c;--border:#d3deef}
 html[data-theme="light"] body{background:var(--bg)}
@@ -133,7 +133,7 @@ html[data-theme="light"] .newcard{background:#fff4d6;border-color:#e3c878}
 html[data-theme="light"] .newcard h2{color:#8a6414}
 html[data-theme="light"] .newcard p{color:#6b5210}
 html[data-theme="light"] .videobtn{background:#fff4d6;color:#8a6414;border-color:#e3c878}
-html[data-theme="light"] #fb:not(:empty){background:rgba(255,255,255,.96)}
+html[data-theme="light"] .btn{background:linear-gradient(135deg,#1e7e34,#0b8a6a)}html[data-theme="light"] #fb:not(:empty){background:rgba(255,255,255,.96)}
 html[data-theme="light"] .modal{background:#fff;color:#12203f}
 html[data-theme="light"] .modal .seg button.on{background:#12203f;color:#fff}
 #themeBtn{position:fixed;top:12px;left:12px;z-index:60;padding:10px 14px;border-radius:99px;background:var(--card2,#1b2a4a);color:var(--text,#eef2fb);border:1px solid var(--border,#26365c);font-family:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -161,7 +161,7 @@ function load(){
 }
 function fresh(){ return {attempts:{}, mistakes:{}, mastery:{}}; }
 function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
-function noteHtml(t){return esc(t).replace(/([A-Za-z0-9∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+)/g,'<bdi dir="ltr">$1</bdi>');}
+function noteHtml(t){var x=esc(t).replace(/&lt;/g,"\u0001").replace(/&gt;/g,"\u0002");x=x.replace(/([A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+(?: [A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+)*)/g,'<bdi dir="ltr" style="unicode-bidi:isolate">$1</bdi>');return x.replace(/\u0001/g,"&lt;").replace(/\u0002/g,"&gt;");}
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function allQuestions(){
   const out=[];
@@ -292,13 +292,13 @@ function qHtml(q){
   let text=q.text||"", badge="";
   const m=text.match(/^((?:الباب|الفصل|الوحدة) [^—]{2,60}?) — (.*)$/s);
   if(m){ badge=`<div><span class="chbadge">${esc(m[1])}</span></div>`; text=m[2]; }
-  return badge+`<div class="qtext" ${q.rtl?'style="direction:rtl;text-align:right"':""}>${esc(text)}</div>`;
+  return badge+`<div class="qtext" ${q.rtl?'style="direction:rtl;text-align:right"':""}>${q.rtl?noteHtml(text):esc(text)}</div>`;
 }
 function renderQuestion(){
   const s=session, q=s.questions[s.idx];
   const app=document.getElementById("app");
   let h=`<div class="topbar"><button class="smallbtn" onclick="renderHome()">‹ خروج</button>
-    <span class="title">${esc(s.title)}</span>
+    <span class="title" dir="auto">${esc(s.title)}</span>
     <button class="smallbtn" onclick="restartSession()">إعادة من البداية</button></div>`;
   h+=`<div>سؤال ${s.idx+1} من ${s.questions.length}${mode==="mastery"&&!s.mistakesRound?` · <span class="streak">صح ×${s.streak}</span>`:""}</div>`;
   h+=`<div class="bar"><i style="width:${s.idx/s.questions.length*100}%"></i></div>`;
@@ -307,8 +307,8 @@ function renderQuestion(){
   if(chObj && chObj.videoEmbed) h+=`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو شرح الباب</summary><iframe class="yt" loading="lazy" src="https://www.youtube.com/embed/${chObj.videoEmbed}" title="فيديو شرح الباب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></details>`; else if(chObj && chObj.videoFile) h+=`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو الشرح</summary><video class="vid" controls preload="none" src="${chObj.videoFile}"></video></details>`; else if(chObj && chObj.videoUrl) h+=`<a class="videobtn" href="${chObj.videoUrl}" target="_blank" rel="noopener">${chObj.videoLabel}</a>`;
   if(q.image) h+=`<img class="qimg" src="${IMAGES[q.image]}" alt="سؤال ${q.number}" onclick="openZoom(this.src)">`;
   if(q.text) h+=qHtml(q);
-  h+=`<div class="answers${q.options?" text":""}">${["A","B","C","D"].map((L,i)=>`<button id="ans-${L}" onclick="answer('${L}')">${q.options?`<b>${L}</b> &nbsp;${esc(q.options[i])}`:L}</button>`).join("")}</div>`;
-  h+=`<div id="fb"></div><p class="sub" style="margin-top:14px">⌨️ من الكيبورد: 1-4 أو A-D للاختيار، وEnter للي بعده</p>`;
+  h+=`<div class="answers${q.options?" text":""}">${["A","B","C","D"].map((L,i)=>`<button id="ans-${L}" onclick="answer('${L}')">${q.options?`<b>${L}</b> &nbsp;${q.rtl?noteHtml(q.options[i]):esc(q.options[i])}`:L}</button>`).join("")}</div>`;
+  h+=`<div id="fb"></div><p class="sub" style="margin-top:14px">⌨️ من الكيبورد: 1-4 أو A-D للاختيار، و Enter للي بعده</p>`;
   app.innerHTML=h;
   window.scrollTo(0,0);
 }
