@@ -167,8 +167,8 @@ document.querySelectorAll(".subject[data-exam]").forEach(function(card){
   var exam=new Date(card.dataset.exam), now=new Date();
   var days=Math.ceil((exam-now)/86400000);
   var txt=days>1?("⏳ باقي "+days+" أيام على الاختبار"):days===1?"⏳ باقي يوم واحد على الاختبار":days===0?"⏳ الاختبار اليوم!":"✅ انتهى الاختبار";
-  var d=document.createElement("div"); d.style.cssText="margin-top:6px;font-weight:900;font-size:15px"; d.textContent=txt;
-  card.querySelector("span:nth-child(2)").appendChild(d);
+  var d=document.createElement("span"); d.style.cssText="font-weight:700;font-size:13px;opacity:.92;margin-inline-start:10px;white-space:nowrap"; d.textContent=txt;
+  card.querySelector("h2").appendChild(d);
 });
 </script>
 </body>
