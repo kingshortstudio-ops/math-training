@@ -89,6 +89,7 @@ html[data-theme="light"] .modal .seg button.on{background:#12203f;color:#fff}
 #themeBtn{position:fixed;top:12px;left:12px;z-index:60;padding:10px 14px;border-radius:99px;background:var(--card2,#1b2a4a);color:var(--text,#eef2fb);border:1px solid var(--border,#26365c);font-family:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 html[data-theme="light"] .modal .seg{background:#e8eef9}html[data-theme="light"] .modal .seg button{color:#5a6b8c}html[data-theme="light"] .modal .seg button.on{background:#12203f;color:#fff}
 .topbar{padding-left:64px}.wrap{padding-top:18px}
+.prog{margin-top:8px}.prog .bar{height:8px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}.prog .bar i{display:block;height:100%;background:#fff;border-radius:99px}.prog span{font-size:13px;font-weight:700;opacity:.95}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet"><script>(function(){var t=localStorage.getItem("siteTheme");if(t)document.documentElement.dataset.theme=t;
 document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("button");b.id="themeBtn";
@@ -100,11 +101,11 @@ document.body.appendChild(b);});})();</script></head>
 <div class="brand"><img class="logo" src="logo.png" alt="شعار موقع التدريب الموحد"><h1>موقع التدريب الموحد</h1></div>
 <p class="sub">ثالث ثانوي — اختر مادتك وابدأ 🎯</p>
 <button class="installbtn" id="installBtn" style="display:none" onclick="installApp()">📲 ثبّت الموقع على جهازك</button>
-<a class="subject math" href="math.html"><span class="icon">📐</span><span><h2>الرياضيات</h2><span class="chip">93 سؤالًا · 4 أبواب</span></span><span class="arrow">←</span></a>
-<a class="subject english" href="english.html"><span class="icon">🇬🇧</span><span><h2>الإنجليزية</h2><span class="chip">106 أسئلة · 6 وحدات</span></span><span class="arrow">←</span></a>
-<a class="subject chemistry" href="chemistry.html"><span class="icon">🧪</span><span><h2>الكيمياء</h2><span class="chip">100 سؤال · 4 وحدات</span></span><span class="arrow">←</span></a>
-<a class="subject space" href="space.html"><span class="icon">🪐</span><span><h2>علوم الأرض والفضاء</h2><span class="chip">78 سؤالًا · 6 فصول</span></span><span class="arrow">←</span></a>
-<a class="subject physics" href="physics.html"><span class="icon">⚛️</span><span><h2>الفيزياء</h2><span class="chip">ملخصات · قوانين · تعاريف · مسائل / 122 سؤالًا</span></span><span class="arrow">←</span></a>
+<a class="subject math" data-key="mathTrainingV1" data-total="93" href="math.html"><span class="icon">📐</span><span><h2>الرياضيات</h2><span class="chip">93 سؤالًا · 4 أبواب</span></span><span class="arrow">←</span></a>
+<a class="subject english" data-key="englishTrainingV1" data-total="106" href="english.html"><span class="icon">🇬🇧</span><span><h2>الإنجليزية</h2><span class="chip">106 أسئلة · 6 وحدات</span></span><span class="arrow">←</span></a>
+<a class="subject chemistry" data-key="chemistryTrainingV1" data-total="100" href="chemistry.html"><span class="icon">🧪</span><span><h2>الكيمياء</h2><span class="chip">100 سؤال · 4 وحدات</span></span><span class="arrow">←</span></a>
+<a class="subject space" data-key="spaceTrainingV1" data-total="78" href="space.html"><span class="icon">🪐</span><span><h2>علوم الأرض والفضاء</h2><span class="chip">78 سؤالًا · 6 فصول</span></span><span class="arrow">←</span></a>
+<a class="subject physics" data-key="physicsTrainingV1" data-total="122" href="physics.html"><span class="icon">⚛️</span><span><h2>الفيزياء</h2><span class="chip">ملخصات · قوانين · تعاريف · مسائل / 122 سؤالًا</span></span><span class="arrow">←</span></a>
 <footer>بالتوفيق يا بطل 💪<br><br>© حقوق التطوير محفوظة<br><b>إسماعيل عواجي · مجدي الزهراوي</b><br>مطوّرا المنصة</footer>
 </div>
 <script>
@@ -134,6 +135,18 @@ async function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); await 
   m.innerHTML=html; document.body.appendChild(m);
   document.getElementById("whatsNewOk").onclick=function(){ localStorage.setItem("whatsNewSeen",RELEASES[0].v); m.remove(); };
 })();
+</script>
+<script>
+document.querySelectorAll(".subject[data-key]").forEach(function(card){
+  var total=+card.dataset.total, done=0;
+  try{ var st=JSON.parse(localStorage.getItem(card.dataset.key)||"{}");
+    Object.values(st.attempts||{}).forEach(function(a){ if(a.best) done+=a.best.score; });
+  }catch(e){}
+  done=Math.min(done,total); var pct=total?Math.round(done/total*100):0;
+  var d=document.createElement("div"); d.className="prog";
+  d.innerHTML='<span>'+(done?("تقدّمك: "+done+" من "+total+" ("+pct+"٪)"):"لسا ما بدأت")+'</span><div class="bar"><i style="width:'+pct+'%"></i></div>';
+  card.querySelector("span:nth-child(2)").appendChild(d);
+});
 </script>
 </body>
 </html>
