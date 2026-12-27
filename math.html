@@ -469,5 +469,6 @@ if(!localStorage.getItem("siteDisclaimerSeen")){
  document.getElementById("disclaimerOk").onclick=function(){localStorage.setItem("siteDisclaimerSeen","1");dm.remove();};
 }
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}</script>
 </body>
 </html>
