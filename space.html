@@ -162,6 +162,7 @@ function load(){
 function fresh(){ return {attempts:{}, mistakes:{}, mastery:{}}; }
 function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
 function noteHtml(t){var x=esc(t).replace(/&lt;/g,"\u0001").replace(/&gt;/g,"\u0002");x=x.replace(/([A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+(?: [A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+)*)/g,function(m){return /[A-Za-z0-9\u0001\u0002]/.test(m)?'<bdi dir="ltr" style="unicode-bidi:isolate">'+m+"</bdi>":m;});return x.replace(/\u0001/g,"&lt;").replace(/\u0002/g,"&gt;");}
+function ruleHtml(t){return t.split("\n").map(function(line){var en=/[A-Za-z]/.test(line)&&!/[\u0600-\u06FF]/.test(line);return '<div dir="'+(en?"ltr":"rtl")+'" style="text-align:'+(en?"left":"right")+';unicode-bidi:isolate">'+noteHtml(line)+"</div>";}).join("");}
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function allQuestions(){
   const out=[];
@@ -222,7 +223,7 @@ function renderHome(){
         <span class="k">أخطاء حالية</span><span class="v" style="color:${mistakeCount(ch.id)>0?"var(--red)":"var(--green)"}">${mistakeCount(ch.id)}</span>
       </div>
       <div class="bar"><i style="width:${pct}%"></i></div>
-      ${ch.ruleNote?`<details><summary class="videobtn" style="cursor:pointer">📖 شرح القاعدة كتابيًا</summary><div class="card" style="white-space:pre-line;line-height:2;text-align:right">${esc(ch.ruleNote)}</div></details>`:""}${ch.videoEmbed?`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو شرح الباب</summary><iframe class="yt" loading="lazy" src="https://www.youtube.com/embed/${ch.videoEmbed}" title="فيديو شرح الباب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></details>`:ch.videoFile?`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو الشرح</summary><video class="vid" controls preload="none" src="${ch.videoFile}"></video></details>`:ch.videoUrl?`<a class="videobtn" href="${ch.videoUrl}" target="_blank" rel="noopener">${ch.videoLabel}</a>`:""}
+      ${ch.ruleNote?`<details><summary class="videobtn" style="cursor:pointer">📖 شرح القاعدة كتابيًا</summary><div class="card" style="line-height:2">${ruleHtml(ch.ruleNote)}</div></details>`:""}${ch.videoEmbed?`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو شرح الباب</summary><iframe class="yt" loading="lazy" src="https://www.youtube.com/embed/${ch.videoEmbed}" title="فيديو شرح الباب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></details>`:ch.videoFile?`<details><summary class="videobtn" style="cursor:pointer">🎬 فيديو الشرح</summary><video class="vid" controls preload="none" src="${ch.videoFile}"></video></details>`:ch.videoUrl?`<a class="videobtn" href="${ch.videoUrl}" target="_blank" rel="noopener">${ch.videoLabel}</a>`:""}
       <button class="btn" onclick="startSession(${ch.id})">${best?"مرة ثانية":"ابدأ "+modeVerb()}</button>
     </div>`;
   });
