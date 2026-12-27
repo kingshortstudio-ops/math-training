@@ -161,8 +161,8 @@ function load(){
 }
 function fresh(){ return {attempts:{}, mistakes:{}, mastery:{}}; }
 function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
-function noteHtml(t){var x=esc(t).replace(/&lt;/g,"\u0001").replace(/&gt;/g,"\u0002");x=x.replace(/([A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+(?: [A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+\-*/=<>^()\[\]{},.:;|]+)*)/g,function(m){return /[A-Za-z0-9\u0001\u0002]/.test(m)?'<bdi dir="ltr" style="unicode-bidi:isolate">'+m+"</bdi>":m;});return x.replace(/\u0001/g,"&lt;").replace(/\u0002/g,"&gt;");}
-function ruleHtml(t){return t.split("\n").map(function(line){var en=/[A-Za-z]/.test(line)&&!/[\u0600-\u06FF]/.test(line);return '<div dir="'+(en?"ltr":"rtl")+'" style="text-align:'+(en?"left":"right")+';unicode-bidi:isolate">'+noteHtml(line)+"</div>";}).join("");}
+function noteHtml(t){var x=esc(t).replace(/&lt;/g,"\u0001").replace(/&gt;/g,"\u0002");x=x.replace(/([A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+'’\-*/=<>^()\[\]{},.:;|]+(?: [A-Za-z0-9\u0001\u0002∞≥≤→×÷√πθλΔ°²³⁻⁴⁵⁶⁷⁸⁹⁰+'’\-*/=<>^()\[\]{},.:;|]+)*)/g,function(m){if(!/[A-Za-z0-9\u0001\u0002]/.test(m))return m;var a=m.match(/^[\s:+=.]+/)?m.match(/^[\s:+=.]+/)[0]:'',b=m.match(/[\s:+=.]+$/)?m.match(/[\s:+=.]+$/)[0]:'',c=m.slice(a.length,m.length-b.length);return a+'<bdi dir="ltr" style="unicode-bidi:isolate">'+c+'</bdi>'+b;});return x.replace(/\u0001/g,"&lt;").replace(/\u0002/g,"&gt;");}
+function ruleHtml(t){return t.split("\n").map(function(line){var en=/[A-Za-z]/.test(line)&&!/[\u0600-\u06FF]/.test(line)&&!/^\s*(\d+\)|•)/.test(line);return '<div dir="'+(en?"ltr":"rtl")+'" style="text-align:'+(en?"left":"right")+';unicode-bidi:isolate">'+noteHtml(line)+"</div>";}).join("");}
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function allQuestions(){
   const out=[];
@@ -318,6 +318,8 @@ function renderQuestion(){
   let h=`<div class="topbar"><button class="smallbtn" onclick="renderHome()">‹ خروج</button>
     <span class="title" dir="auto">${esc(s.title)}</span>
     <button class="smallbtn" onclick="restartSession()">إعادة من البداية</button></div>`;
+  const ruleCh=DATA.chapters.find(c=>c.id===(q.chapterId||s.chId));
+  if(ruleCh&&ruleCh.ruleNote) h+=`<details><summary class="videobtn" style="cursor:pointer">📖 شرح القاعدة كتابيًا</summary><div class="card" style="line-height:2">${ruleHtml(ruleCh.ruleNote)}</div></details>`;
   h+=`<div>سؤال ${s.idx+1} من ${s.questions.length}${mode==="mastery"&&!s.mistakesRound?` · <span class="streak">صح ×${s.streak}</span>`:""}</div>`;
   h+=`<div class="bar"><i style="width:${s.idx/s.questions.length*100}%"></i></div>`;
   if(q.extraImage) h+=`<img class="extra" src="${IMAGES[q.extraImage]}" alt="الرسم البياني" onclick="openZoom(this.src)">`;
