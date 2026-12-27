@@ -198,8 +198,7 @@ function renderHome(){
   let h = "";
   h += `<p><a href="index.html" style="color:var(--blue);text-decoration:none;font-weight:700">‹ كل المواد</a></p><h1>${DATA.emoji} تدريب ${DATA.subject}</h1><p class="sub">${DATA.subtitle}</p>${DATA.notice?`<div class="notice">${DATA.notice}</div>`:""}`;
   if(DATA.notice && !localStorage.getItem(KEY+"NoticeAck") && !document.querySelector(".modal-bg")){ const m=document.createElement("div"); m.className="modal-bg"; m.innerHTML=`<div class="modal"><div class="big">📘</div><p>${DATA.notice}</p><button id="noticeOk">موافق ✓</button></div>`; document.body.appendChild(m); document.getElementById("noticeOk").onclick=()=>{ localStorage.setItem(KEY+"NoticeAck","1"); m.remove(); }; }
-  h += `<div class="big mixed" onclick="startSession(0)"><h2>${mode==="exam"?"اختبار مختلط":mode==="mastery"?"إتقان مختلط":"تدريب مختلط"}</h2><p>كل ${DATA.unitWord==="الباب"?"الأبواب":DATA.unitWord==="الفصل"?"الفصول":"الوحدات"} معًا · ${qCount(allQuestions().length)}</p></div>`;
-  h += `<div class="card"><h2>🎯 اختبر نفسك في أبواب تختارها</h2><p class="sub">علّم على بابين أو أكثر، أو باب واحد فقط، واضغط ابدأ.</p>`+DATA.chapters.filter(ch=>!ch.excludeFromMixed).map(ch=>`<label style="display:flex;gap:10px;align-items:center;padding:10px 4px;font-weight:700;cursor:pointer"><input type="checkbox" class="customCh" value="${ch.id}" style="width:22px;height:22px"> <span dir="auto">${esc(ch.label)} — ${esc(ch.title)}</span> <span class="sub">(${qCount(ch.questions.length)})</span></label>`).join("")+`<button class="btn" onclick="startCustom()">ابدأ المختار ✓</button></div>`;
+  h += `<div class="big mixed" onclick="chooseMixed()"><h2>${mode==="exam"?"اختبار مختلط":mode==="mastery"?"إتقان مختلط":"تدريب مختلط"}</h2><p>كل ${DATA.unitWord==="الباب"?"الأبواب":DATA.unitWord==="الفصل"?"الفصول":"الوحدات"} معًا · ${qCount(allQuestions().length)}</p></div>`;
   const mc = mistakeCount();
   if(mc>0){
     h += `<div class="big mistakes" onclick="startMistakes()"><h2>مراجعة أخطائي</h2><p>${mc===1?"سؤال واحد أخطأت فيه — أجبه صح ويختفي من القائمة":qCount(mc)+" أخطأت فيها — أجبها صح وتختفي من القائمة"}</p></div>`;
@@ -274,9 +273,19 @@ function startSession(chId,force){
   }
   renderQuestion();
 }
+function chooseMixed(){
+  const m=document.createElement("div"); m.className="modal-bg"; m.id="mixedModal";
+  m.innerHTML=`<div class="modal"><h2 style="margin:0 0 8px">🎯 التدريب المختلط</h2><p class="sub">اختر كل الأبواب، أو علّم على بابين أو ثلاثة أو أكثر.</p>`+
+  DATA.chapters.filter(ch=>!ch.excludeFromMixed).map(ch=>`<label style="display:flex;gap:10px;align-items:center;padding:9px 4px;font-weight:700;cursor:pointer;text-align:right"><input type="checkbox" class="customCh" value="${ch.id}" style="width:22px;height:22px"> <span dir="auto">${esc(ch.label)} — ${esc(ch.title)}</span> <span class="sub">(${qCount(ch.questions.length)})</span></label>`).join("")+
+  `<button class="btn" onclick="startCustom()">ابدأ المختار ✓</button>
+   <button class="btn ghost" style="margin-top:10px" onclick="document.getElementById('mixedModal').remove();chooseStart(0)">كل الأبواب معًا</button>
+   <button class="btn ghost" style="margin-top:10px" onclick="document.getElementById('mixedModal').remove()">إلغاء</button></div>`;
+  document.body.appendChild(m);
+}
 function startCustom(){
   customIds=[...document.querySelectorAll(".customCh:checked")].map(x=>+x.value);
-  if(!customIds.length){ alert("علّم على باب واحد على الأقل"); return; }
+  if(!customIds.length){ alert("علّم على باب واحد على الأقل، أو اضغط كل الأبواب معًا"); return; }
+  const mm=document.getElementById("mixedModal"); if(mm) mm.remove();
   chooseStart(-2);
 }
 function startMistakes(){
