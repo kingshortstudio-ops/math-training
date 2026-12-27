@@ -276,7 +276,7 @@ function startSession(chId,force){
 function chooseMixed(){
   const m=document.createElement("div"); m.className="modal-bg"; m.id="mixedModal";
   m.innerHTML=`<div class="modal"><h2 style="margin:0 0 8px">🎯 التدريب المختلط</h2><p class="sub">اختر كل الأبواب، أو علّم على بابين أو ثلاثة أو أكثر.</p>`+
-  DATA.chapters.filter(ch=>!ch.excludeFromMixed).map(ch=>`<label style="display:flex;gap:10px;align-items:center;padding:9px 4px;font-weight:700;cursor:pointer;text-align:right"><input type="checkbox" class="customCh" value="${ch.id}" style="width:22px;height:22px"> <span dir="auto">${esc(ch.label)} — ${esc(ch.title)}</span> <span class="sub">(${qCount(ch.questions.length)})</span></label>`).join("")+
+  DATA.chapters.filter(ch=>!ch.excludeFromMixed).map(ch=>`<label style="display:flex;gap:10px;align-items:center;padding:9px 4px;font-weight:700;cursor:pointer;text-align:right"><input type="checkbox" class="customCh" value="${ch.id}" style="width:22px;height:22px"> <span dir="auto" style="flex:1">${esc(ch.label)}</span> <span class="sub">${qCount(ch.questions.length)}</span></label>`).join("")+
   `<button class="btn" onclick="startCustom()">ابدأ المختار ✓</button>
    <button class="btn ghost" style="margin-top:10px" onclick="document.getElementById('mixedModal').remove();chooseStart(0)">كل الأبواب معًا</button>
    <button class="btn ghost" style="margin-top:10px" onclick="document.getElementById('mixedModal').remove()">إلغاء</button></div>`;
