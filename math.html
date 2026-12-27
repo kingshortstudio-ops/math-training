@@ -186,7 +186,7 @@ function fmtAttempt(a){
 function masteryText(id){
   const m = store.mastery[id];
   if(!m || !m.runs) return "لم تجربه بعد";
-  if(m.mastered) return "أتقنته ✓ (أطول سلسلة "+m.bestStreak+")";
+  if(m.mastered) return "أتقنته ✓ (أطول سلسلة "+m.bestStreak+" · مرات الإعادة "+(m.restarts||0)+")";
   return "أطول سلسلة "+m.bestStreak+" · مرات الإعادة "+(m.restarts||0);
 }
 
@@ -374,7 +374,7 @@ function finish(){
   }
   const wrong=s.answers.filter(a=>!a.correct);
   let h=`<div class="card center">`;
-  if(masteredNow) h+=`<h1>🏆 أتقنت الباب!</h1><p class="sub">خلصته كاملًا دون أي غلطة.</p>`;
+  if(masteredNow) h+=`<h1>🏆 أتقنت الباب!</h1><p class="sub">خلصته كاملًا دون أي غلطة · مرات الإعادة ${m.restarts||0}</p>`;
   else h+=`<h1>نتيجتك</h1>`;
   h+=`<div class="result-score">${score} من ${total}</div>
       <p class="sub">${Math.round(score/total*100)}٪ — ${esc(s.title)}</p></div>`;
