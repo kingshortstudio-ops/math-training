@@ -206,7 +206,7 @@ function renderHome(){
   }
   if(DATA.flashcards){const known=flashKnown();h+=`<div class="flash" onclick="startFlash()"><h2>🃏 حفظ القوانين</h2><p>${DATA.flashcards.length} قانونًا · أتقنت ${known.size} منها · اضغط للبدء</p></div>`;}
   if(DATA.topVideo){h+=`<div class="card"><h2>${esc(DATA.topVideo.title)}</h2><video class="vid" controls preload="none" src="${DATA.topVideo.file}"></video></div>`;}
-  if(DATA.summaries){h+=`<h2>📄 ملخصات الأبواب</h2><p class="sub">اضغط الباب عشان يفتح الملخص</p>`+DATA.summaries.map(sm=>`<details class="card sumcard"><summary><span>${esc(sm.label)} — ${esc(sm.title)}</span><span class="chev">▾</span></summary>${sm.videoFile?`<video class="vid" controls preload="none" src="${sm.videoFile}"></video>`:""}<img class="qimg" src="${IMAGES[sm.image]}" alt="ملخص ${esc(sm.title)}" onclick="openZoom(this.src)"><p>اضغط الصورة للتكبير</p></details>`).join("");}
+  if(DATA.summaries){h+=`<h2>📄 ملخصات الأبواب</h2><p class="sub">اضغط الباب عشان يفتح الملخص</p>`+DATA.summaries.map(sm=>`<details class="card sumcard"><summary><span>${esc(sm.label)} — ${esc(sm.title)}</span><span class="chev">▾</span></summary>${sm.videoFile?`<video class="vid" controls preload="none" src="${sm.videoFile}"></video>`:""}${(sm.images||[sm.image]).map(im=>`<img class="qimg" loading="lazy" src="${IMAGES[im]}" alt="ملخص ${esc(sm.title)}" onclick="openZoom(this.src)">`).join("")}<p>اضغط أي صورة للتكبير</p></details>`).join("");}
   h += `<h2>${DATA.unitWord==="الباب"?"الأبواب":"الوحدات والأقسام"}</h2>`;
   DATA.chapters.forEach(ch=>{
     const a=store.attempts[ch.id];
